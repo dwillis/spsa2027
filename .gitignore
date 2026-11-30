@@ -1,0 +1,4 @@
+.embed_cache.json
+__pycache__/
+.DS_Store
+tools/parity_ref.json

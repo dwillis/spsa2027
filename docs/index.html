@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPSA 2027 Program</title>
+<meta name="description" content="Browse and search the sessions of the 2027 Southern Political Science Association annual conference, St. Pete Beach, January 13–16, 2027.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#/">SPSA 2027 <span>Program</span></a>
+    <p class="sub">St. Pete Beach, Florida · January 13–16, 2027</p>
+    <form id="search-form" class="search" role="search">
+      <input id="q" type="search" placeholder="Search sessions, papers, people, topics…" autocomplete="off" aria-label="Search">
+      <div class="modes" role="radiogroup" aria-label="Search mode">
+        <label><input type="radio" name="mode" value="hybrid" checked> Hybrid</label>
+        <label><input type="radio" name="mode" value="keyword"> Keyword</label>
+        <label><input type="radio" name="mode" value="semantic"> Semantic</label>
+      </div>
+    </form>
+    <div id="model-status" class="model-status" hidden></div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="filters" class="filters"></div>
+  <div id="view" aria-live="polite"><p class="muted">Loading program…</p></div>
+</main>
+<footer class="wrap site-footer">
+  <p>Unofficial index built from the SPSA preliminary program (v2.0). Semantic search runs EmbeddingGemma in your browser; nothing you type leaves your device.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

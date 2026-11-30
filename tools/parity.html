@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embedding parity check</title>
+<style>body{font:14px/1.4 system-ui;margin:16px;background:#fff;color:#111}td,th{padding:2px 8px;text-align:left}.bad{color:#b00}</style>
+</head>
+<body>
+<h1>Ollama vs browser embedding parity</h1>
+<p>Serve the repo root (<code>python3 -m http.server 8000</code>) and open <code>/tools/parity.html?dtype=q4</code>.</p>
+<pre id="out">Loading…</pre>
+<script type="module">
+import { loadEmbedder, embed } from "../docs/embed.js";
+const out = document.getElementById("out");
+const dtype = new URLSearchParams(location.search).get("dtype") || "q4";
+const meta = await (await fetch("../docs/data/embeddings.json")).json();
+const ref = await (await fetch("parity_ref.json")).json();
+const t0 = performance.now();
+const emb = await loadEmbedder(meta.browser_model, { dtype, onProgress: f => out.textContent = `Downloading model… ${(f * 100).toFixed(0)}%` });
+const t1 = performance.now();
+const vecs = await embed(emb, ref.texts, meta.dim);
+const t2 = performance.now();
+const lines = [`dtype=${dtype} device=${emb.device} load=${((t1 - t0) / 1000).toFixed(1)}s embed(${ref.texts.length})=${(t2 - t1).toFixed(0)}ms`];
+let min = 1;
+vecs.forEach((v, i) => {
+  const r = ref.vectors[i];
+  let c = 0; for (let j = 0; j < v.length; j++) c += v[j] * r[j];
+  min = Math.min(min, c);
+  lines.push(`${c.toFixed(4)}  ${ref.texts[i].slice(0, 80)}`);
+});
+lines.push(`MIN COSINE ${min.toFixed(4)} ${min >= 0.98 ? "PASS" : "FAIL"}`);
+
+// Ranking agreement: top-10 units for each query, Ollama vector vs browser vector.
+const q8 = new Int8Array(await (await fetch("../docs/data/embeddings.bin")).arrayBuffer());
+const top = (vec) => {
+  const s = meta.scales.map((sc, i) => { let d = 0; for (let j = 0; j < meta.dim; j++) d += q8[i * meta.dim + j] * vec[j]; return [i, d * sc]; });
+  return s.sort((a, b) => b[1] - a[1]).slice(0, 10).map(x => x[0]);
+};
+const nq = ref.texts.filter(t => t.startsWith("task:")).length;
+let overlapSum = 0;
+for (let i = 0; i < nq; i++) {
+  const a = top(ref.vectors[i]), b = top(vecs[i]);
+  const overlap = a.filter(x => b.includes(x)).length;
+  overlapSum += overlap;
+  lines.push(`top-10 overlap ${overlap}/10, top-1 ${a[0] === b[0] ? "same" : "DIFFERENT"}  ${ref.texts[i].slice(28, 70)}`);
+}
+lines.push(`MEAN TOP-10 OVERLAP ${(overlapSum / nq).toFixed(1)}/10`);
+out.textContent = lines.join("\n");
+window.parityResult = { min, dtype, device: emb.device };
+</script>
+</body>
+</html>
