@@ -102,7 +102,7 @@ async function startModel() {
 
 function offerModel() {
   if (modelState !== "idle") return;
-  showStatus(`Results are keyword matches. <button class="btn" id="enable-sem">Enable semantic search (~200 MB, one-time)</button>`);
+  showStatus(`Results are keyword matches. <button class="btn" id="enable-sem">Enable semantic search (~200–300 MB, one-time)</button>`);
   $("#enable-sem").addEventListener("click", startModel);
 }
 

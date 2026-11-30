@@ -13,6 +13,10 @@ async function pickDevice() {
   return "wasm";
 }
 
+// ONNX Runtime's WASM backend has no kernel for the q4 build's quantized
+// embedding layer (GatherBlockQuantized), so without WebGPU use q8, which runs on WASM.
+const WASM_DTYPE = "q8";
+
 /** Load tokenizer + model once. `onProgress(fraction)` reports download progress. */
 export function loadEmbedder(modelId, { dtype = "q4", onProgress } = {}) {
   if (loading) return loading;
@@ -29,7 +33,9 @@ export function loadEmbedder(modelId, { dtype = "q4", onProgress } = {}) {
     const { AutoModel, AutoTokenizer } = await import(TRANSFORMERS_URL);
     const device = await pickDevice();
     const tokenizer = await AutoTokenizer.from_pretrained(modelId, { progress_callback });
-    const model = await AutoModel.from_pretrained(modelId, { dtype, device, progress_callback });
+    const model = await AutoModel.from_pretrained(modelId, {
+      dtype: device === "wasm" ? WASM_DTYPE : dtype, device, progress_callback,
+    });
     return { tokenizer, model, device };
   })();
   loading.catch(() => { loading = null; });

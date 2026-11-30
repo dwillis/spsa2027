@@ -14,7 +14,7 @@ docs/ (static HTML/JS) ─► GitHub Pages
 - **`build_index.py`** adds stable session ids and builds search units: one per session and one per titled paper, 1,802 in all. It embeds them with `embeddinggemma:latest` through a local Ollama, keeps the first 256 of the 768 dimensions, quantizes to int8 (about 460 KB) and writes `docs/data/`. Embeddings are cached by text hash in `.embed_cache.json`, so a rebuild only embeds new or changed text.
 - **The site** (`docs/`) is plain HTML, CSS and ES modules:
   - *Keyword* search uses [MiniSearch](https://lucaong.github.io/minisearch/), with prefix and fuzzy matching.
-  - *Semantic* search embeds the query in the browser with the ONNX build of the same model ([`onnx-community/embeddinggemma-300m-ONNX`](https://huggingface.co/onnx-community/embeddinggemma-300m-ONNX), q4, about 200 MB, cached after the first load) through Transformers.js, then compares it against every stored vector.
+  - *Semantic* search embeds the query in the browser with the ONNX build of the same model ([`onnx-community/embeddinggemma-300m-ONNX`](https://huggingface.co/onnx-community/embeddinggemma-300m-ONNX), q4, about 200 MB, on WebGPU; q8, about 300 MB, in browsers without WebGPU, since the WASM backend can't run the q4 build; cached after the first load) through Transformers.js, then compares it against every stored vector.
   - *Hybrid* search (the default) merges the keyword and semantic rankings with reciprocal rank fusion. Queries that match a person's name use the keyword results alone.
   - On phones and data-saver connections, the model loads only after the visitor opts in. If it can't load, the site falls back to keyword search.
   - Session pages list "Similar sessions" using the stored vectors.
@@ -53,8 +53,8 @@ Then open http://localhost:8000/tools/parity.html?dtype=q4. The page reports the
 | q4 (default) | ~197 MB | 0.978 | 8.2 / 10 |
 | q8 | ~309 MB | 0.996 | — |
 
-To trade download size for closer results, set `BROWSER_DTYPE = "q8"` in `build_index.py` and rerun it.
+The site always uses q8 on browsers without WebGPU. To trade download size for closer results everywhere, set `BROWSER_DTYPE = "q8"` in `build_index.py` and rerun it.
 
 ## Deploying to GitHub Pages
 
-In the repository settings, go to Pages, choose **Deploy from a branch**, and pick branch `main`, folder `/docs`.
+Live at http://thescoop.org/spsa2027/. Pages deploys from branch `main`, folder `/docs` (Settings → Pages).
