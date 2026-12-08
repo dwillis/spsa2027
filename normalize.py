@@ -13,6 +13,7 @@ affiliations are not part of the embedded text:
     python normalize.py docs/data/sessions.json
 
 Rules, in order:
+  0. Known misspellings of a person's name are corrected (NAME_ALIASES).
   1. Paper titles that wrapped onto a line the parser took for a person are
      put back together (TITLE_FIXES).
   2. Affiliations: known abbreviations and typos are mapped to a full name
@@ -37,6 +38,12 @@ import unicodedata
 # (bad name, bad affiliation) -> text to append to the paper's title.
 TITLE_FIXES = {
     ("Authority (NDMA)", "Pakistan"): "Authority (NDMA), Pakistan",
+}
+
+# Misspellings of one person's name that the rules below can't catch:
+# (name as printed, affiliation as printed) -> the name to use.
+NAME_ALIASES = {
+    ("Bryson Lyon", "Florida State University"): "Bryson Lyons",
 }
 
 # Abbreviations and typos -> the full name used elsewhere in the program.
@@ -211,6 +218,11 @@ def normalize(sessions, log=None):
             paper["names"] = kept
 
     people = list(all_people(sessions))
+    for p in people:
+        alias = NAME_ALIASES.get((p["name"], p["affiliation"]))
+        if alias:
+            changes.add(("name", p["name"], alias))
+            p["name"] = alias
     original = {id(p): p["affiliation"] for p in people}
     for p in people:
         a = (p["affiliation"] or "").strip() or None
