@@ -27,6 +27,8 @@ import unicodedata
 import numpy as np
 import requests
 
+from normalize import normalize
+
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 OLLAMA_MODEL = "embeddinggemma:latest"
 BROWSER_MODEL = "onnx-community/embeddinggemma-300m-ONNX"
@@ -151,7 +153,7 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
 
     with open(src, encoding="utf-8") as f:
-        sessions = assign_ids(json.load(f))
+        sessions = assign_ids(normalize(json.load(f)))
     units, texts = build_units(sessions)
     q, scales = truncate_and_quantize(embed_all(texts))
 
