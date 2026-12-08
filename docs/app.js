@@ -73,6 +73,72 @@ const days = [...new Map(sessions.map((s) => [s.date, s.day]))].sort();
 const topics = uniq(sessions.map((s) => s.topic));
 const locations = uniq(sessions.map((s) => s.location));
 
+// ---------- my schedule (saved sessions, kept in this browser) ----------
+const SAVE_KEY = "spsa2027:saved";
+function loadSaved() {
+  try { return new Set(JSON.parse(localStorage.getItem(SAVE_KEY) || "[]").filter((id) => byId.has(id))); }
+  catch { return new Set(); }
+}
+let saved = loadSaved();
+function persist() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify([...saved])); } catch { /* private mode: keep in memory */ }
+  updateNav();
+}
+function toggleSaved(id) {
+  saved.has(id) ? saved.delete(id) : saved.add(id);
+  persist();
+  document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach(syncStar);
+  if (parseHash().parts[0] === "my") render();
+}
+function syncStar(btn) {
+  const on = saved.has(btn.dataset.save);
+  btn.setAttribute("aria-pressed", on);
+  btn.title = on ? "Remove from my schedule" : "Add to my schedule";
+  btn.innerHTML = on ? "★" : "☆";
+  if (btn.classList.contains("labeled")) btn.innerHTML += on ? " In my schedule" : " Add to my schedule";
+}
+const star = (s, labeled = false) =>
+  `<button type="button" class="star${labeled ? " labeled" : ""}" data-save="${esc(s.id)}" aria-pressed="false" aria-label="Save ${esc(s.title)}"></button>`;
+function updateNav() {
+  $("#my-count").textContent = saved.size ? ` (${saved.size})` : "";
+}
+
+// Sessions that overlap in time with s among the given list.
+const mins = (t) => +t.slice(0, 2) * 60 + +t.slice(3, 5);
+const overlaps = (a, b) => a.id !== b.id && a.date === b.date &&
+  mins(a.start_time) < mins(b.end_time) && mins(b.start_time) < mins(a.end_time);
+
+// iCalendar export. The conference is in Florida in January (EST, UTC-5).
+function icsTime(date, time) {
+  const [y, m, d] = date.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d, mins(time) / 60 + 5 | 0, mins(time) % 60))
+    .toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+}
+const icsText = (t) => String(t).replace(/\\/g, "\\\\").replace(/([;,])/g, "\\$1").replace(/\r?\n/g, "\\n");
+function fold(line) {
+  const out = [];
+  while (line.length > 74) { out.push(line.slice(0, 74)); line = " " + line.slice(74); }
+  return [...out, line].join("\r\n");
+}
+function buildIcs(list) {
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const base = location.href.split("#")[0];
+  const events = list.map((s) => {
+    const desc = [
+      s.chair.length ? `Chair: ${s.chair.map((p) => p.name).join(", ")}` : "",
+      ...s.participants.map((p) => (p.title ? `${p.title} — ` : "") + p.names.map((n) => n.name).join(", ")),
+      s.discussants.length ? `Discussant: ${s.discussants.map((p) => p.name).join(", ")}` : "",
+      s.description || "",
+    ].filter(Boolean).join("\n");
+    return ["BEGIN:VEVENT", `UID:${s.id}@spsa2027-program`, `DTSTAMP:${stamp}`,
+      `DTSTART:${icsTime(s.date, s.start_time)}`, `DTEND:${icsTime(s.date, s.end_time)}`,
+      `SUMMARY:${icsText(s.title)}`, `LOCATION:${icsText(s.location)}`,
+      `DESCRIPTION:${icsText(desc)}`, `URL:${base}#/session/${s.id}`, "END:VEVENT"].map(fold).join("\r\n");
+  });
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SPSA 2027 Program Browser//EN",
+    "CALSCALE:GREGORIAN", "X-WR-CALNAME:SPSA 2027 – My schedule", ...events, "END:VCALENDAR"].join("\r\n") + "\r\n";
+}
+
 // ---------- semantic model loading ----------
 let modelState = "idle"; // idle | loading | ready | failed
 const constrained = () => window.matchMedia("(max-width: 700px)").matches ||
@@ -137,7 +203,7 @@ function card(s, paperIdx = []) {
     return `<li>${highlight(p.title)} <span class="authors">— ${p.names.map((n) => highlight(n.name)).join(", ")}</span></li>`;
   }).join("")}</ul>` : "";
   const hl = paperIdx.length ? `?hl=${paperIdx.join(",")}` : "";
-  return `<article class="card">
+  return `<article class="card">${star(s)}
     <h3><a href="#/session/${esc(s.id)}${hl}">${highlight(s.title)}</a></h3>
     <div class="meta"><span>${esc(s.day)} ${esc(timeRange(s))}</span><span>${esc(s.location)}</span>
       <a class="topic-tag" href="#/topic/${esc(slug(s.topic))}">${esc(s.topic)}</a></div>
@@ -203,6 +269,7 @@ function renderSession(id, params) {
   view.innerHTML = `<article class="session-detail">
     <a class="back" href="javascript:history.back()">← Back</a>
     <h1>${esc(s.title)}</h1>
+    <div class="detail-actions">${star(s, true)}</div>
     <div class="meta"><span>${esc(dateLabel(s.date))}, ${esc(timeRange(s))}</span><span>${esc(s.location)}</span>
       <a class="topic-tag" href="#/topic/${esc(slug(s.topic))}">${esc(s.topic)}</a></div>
     ${s.description ? `<section><h2>About</h2><p class="description">${esc(s.description)}</p></section>` : ""}
@@ -224,9 +291,77 @@ function renderPerson(key) {
     <a class="back" href="javascript:history.back()">← Back</a>
     <h1>${esc(p.name)}</h1>
     <p class="muted">${entries.length} appearance${entries.length === 1 ? "" : "s"}</p>
-    ${entries.map((e) => `<article class="card"><div class="meta"><strong>${esc(e.role)}</strong><span>${esc(e.session.day)} ${esc(timeRange(e.session))}</span><span>${esc(e.session.location)}</span></div>
+    ${entries.map((e) => `<article class="card">${star(e.session)}<div class="meta"><strong>${esc(e.role)}</strong><span>${esc(e.session.day)} ${esc(timeRange(e.session))}</span><span>${esc(e.session.location)}</span></div>
       <h3><a href="#/session/${esc(e.session.id)}">${esc(e.session.title)}</a></h3>${e.paper ? `<div class="authors">${esc(e.paper)}</div>` : ""}</article>`).join("")}
   </article>`;
+  window.scrollTo(0, 0);
+}
+
+function renderMy(params) {
+  filtersEl.hidden = true;
+  terms = [];
+  const shared = (params.get("ids") || "").split(",").filter((id) => byId.has(id));
+  const viewingShared = params.has("ids");
+  const ids = viewingShared ? shared : [...saved];
+  const list = sorted.filter((s) => ids.includes(s.id));
+  document.title = viewingShared ? "Shared schedule · SPSA 2027" : "My schedule · SPSA 2027";
+
+  let html = "", day = null;
+  for (const s of list) {
+    if (s.date !== day) { day = s.date; html += `<h2 class="day-heading">${esc(dateLabel(s.date))}</h2>`; }
+    const clash = list.filter((o) => overlaps(s, o));
+    html += card(s).replace("</article>", clash.length
+      ? `<p class="conflict">Overlaps with ${clash.map((o) => `<a href="#/session/${esc(o.id)}">${esc(o.title)}</a>`).join(", ")}</p></article>`
+      : "</article>");
+  }
+
+  const newOnes = shared.filter((id) => !saved.has(id)).length;
+  const actions = viewingShared
+    ? `<p class="muted">Someone shared ${list.length} session${list.length === 1 ? "" : "s"} with you.</p>
+       <div class="my-actions">
+         ${newOnes ? `<button class="btn" id="import-shared">Add ${newOnes === list.length ? "all" : `${newOnes} new`} to my schedule</button>` : `<span class="muted">All of these are already in your schedule.</span>`}
+         <a class="btn" href="#/my">Go to my schedule</a>
+       </div>`
+    : list.length
+      ? `<p class="muted">Saved in this browser only. Use a share link to move it to another device or send it to someone.</p>
+         <div class="my-actions">
+           <button class="btn" id="dl-ics">Download calendar (.ics)</button>
+           <button class="btn" id="share-link">Copy share link</button>
+           <button class="btn subtle" id="clear-my">Clear all</button>
+           <span id="my-msg" class="muted" role="status"></span>
+         </div>`
+      : "";
+
+  view.innerHTML = `<article class="session-detail">
+    <h1>${viewingShared ? "Shared schedule" : "My schedule"}</h1>
+    ${actions}
+    ${html || (viewingShared ? `<p class="muted">This link has no sessions in it.</p>`
+      : `<p class="muted">No sessions saved yet. Tap ☆ on any session to add it here.</p>`)}
+  </article>`;
+
+  $("#import-shared")?.addEventListener("click", () => {
+    shared.forEach((id) => saved.add(id));
+    persist();
+    location.hash = "#/my";
+  });
+  $("#dl-ics")?.addEventListener("click", () => {
+    const url = URL.createObjectURL(new Blob([buildIcs(list)], { type: "text/calendar" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: "spsa2027-my-schedule.ics" });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  $("#share-link")?.addEventListener("click", async () => {
+    const link = `${location.href.split("#")[0]}#/my?ids=${list.map((s) => s.id).join(",")}`;
+    const msg = $("#my-msg");
+    try { await navigator.clipboard.writeText(link); msg.textContent = "Link copied."; }
+    catch { window.prompt("Copy this link:", link); }
+  });
+  $("#clear-my")?.addEventListener("click", () => {
+    if (!confirm(`Remove all ${list.length} sessions from your schedule?`)) return;
+    saved.clear();
+    persist();
+    render();
+  });
   window.scrollTo(0, 0);
 }
 
@@ -244,7 +379,9 @@ async function render() {
   if (kind === "session") renderSession(arg, params);
   else if (kind === "person") renderPerson(arg);
   else if (kind === "topic") renderTopic(arg, params);
+  else if (kind === "my") renderMy(params);
   else await renderHome(params);
+  view.querySelectorAll("[data-save]").forEach(syncStar);
 }
 
 // ---------- events ----------
@@ -264,5 +401,17 @@ document.querySelectorAll('input[name="mode"]').forEach((r) =>
     setParams({ mode: r.value });
   }));
 window.addEventListener("hashchange", render);
+view.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-save]");
+  if (btn) { e.preventDefault(); toggleSaved(btn.dataset.save); }
+});
+// Keep other open tabs in step.
+window.addEventListener("storage", (e) => {
+  if (e.key !== SAVE_KEY) return;
+  saved = loadSaved();
+  updateNav();
+  render();
+});
+updateNav();
 
 render();

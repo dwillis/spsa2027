@@ -18,6 +18,7 @@ docs/ (static HTML/JS) ─► GitHub Pages
   - *Hybrid* search (the default) merges the keyword and semantic rankings with reciprocal rank fusion. Queries that match a person's name use the keyword results alone.
   - On phones and data-saver connections, the model loads only after the visitor opts in. If it can't load, the site falls back to keyword search.
   - Session pages list "Similar sessions" using the stored vectors.
+  - *My schedule*: the ☆ on any session saves it to a personal schedule kept in the browser's `localStorage` (no account, nothing sent anywhere). The `#/my` page flags overlapping sessions, downloads the schedule as an `.ics` calendar file, and copies a share link (`#/my?ids=…`) that opens the schedule on another device or for someone else, who can add it to their own.
 
 ## Rebuilding the data
 

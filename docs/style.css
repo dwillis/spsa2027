@@ -118,6 +118,32 @@ h1, h2, h3 { line-height: 1.25; }
 .description { white-space: pre-line; }
 .back { font: 0.9rem system-ui, sans-serif; display: inline-block; margin-top: 16px; }
 
+.topline { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.my-link { font: 600 0.92rem system-ui, sans-serif; text-decoration: none; white-space: nowrap; }
+.my-link:hover { text-decoration: underline; }
+
+.card { position: relative; padding-right: 48px; }
+.star {
+  position: absolute; top: 8px; right: 8px;
+  width: 34px; height: 34px; padding: 0;
+  font-size: 1.35rem; line-height: 1; cursor: pointer;
+  border: 0; border-radius: 999px; background: transparent; color: var(--muted);
+}
+.star:hover { background: var(--accent-soft); color: var(--accent); }
+.star[aria-pressed="true"] { color: #d89b00; }
+.star.labeled {
+  position: static; width: auto; height: auto;
+  font: 0.9rem system-ui, sans-serif; padding: 5px 12px;
+  border: 1px solid var(--accent); color: var(--accent);
+}
+.star.labeled[aria-pressed="true"] { background: var(--accent-soft); }
+.detail-actions { margin: 6px 0 10px; }
+.my-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 20px; }
+.my-actions a.btn { text-decoration: none; }
+.btn.subtle { border-color: var(--border); color: var(--muted); }
+.conflict { margin: 6px 0 0; font: 0.85rem system-ui, sans-serif; color: #b4442a; }
+.conflict a { color: inherit; }
+
 mark { background: var(--mark); color: inherit; padding: 0 1px; border-radius: 2px; }
 
 .site-footer { color: var(--muted); font: 0.8rem system-ui, sans-serif; padding-top: 24px; padding-bottom: 32px; }
