@@ -1,6 +1,7 @@
 // Keyword (MiniSearch), semantic (EmbeddingGemma vectors) and hybrid search.
 import MiniSearch from "https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/es/index.js";
 import { loadEmbedder, embed } from "./embed.js";
+export { MiniSearch };
 
 const RRF_K = 60;
 const TOP_N = 50;

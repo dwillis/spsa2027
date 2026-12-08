@@ -1,5 +1,5 @@
 // SPSA 2027 program browser: data loading, hash routing, views, filters.
-import { Search } from "./search.js";
+import { Search, MiniSearch } from "./search.js";
 
 const $ = (sel) => document.querySelector(sel);
 const view = $("#view");
@@ -24,8 +24,9 @@ function highlight(text) {
   return safe.replace(re, "<mark>$1</mark>");
 }
 
+const affLink = (a) => `<a class="aff" href="#/affiliation/${esc(slug(a))}">${highlight(a)}</a>`;
 function person(p) {
-  return `<a href="#/person/${esc(slug(p.name))}">${highlight(p.name)}</a>${p.affiliation ? `, <span class="aff">${highlight(p.affiliation)}</span>` : ""}`;
+  return `<a href="#/person/${esc(slug(p.name))}">${highlight(p.name)}</a>${p.affiliation ? `, ${affLink(p.affiliation)}` : ""}`;
 }
 
 // ---------- routing state ----------
@@ -56,16 +57,53 @@ const [sessions, units, meta, vecBuf] = await Promise.all([
 const search = new Search(sessions, units, meta, vecBuf);
 const byId = search.byId;
 
-const people = new Map(); // slug -> {name, entries: [{session, role, paper}]}
+const people = new Map(); // slug -> {name, affiliations: Set, entries: [{session, role, paper, affiliation}]}
+const affiliations = new Map(); // slug -> {name, people: Set of person slugs, entries: [...]}
 for (const s of sessions) {
   const add = (p, role, paper = null) => {
     const k = slug(p.name);
-    if (!people.has(k)) people.set(k, { name: p.name, entries: [] });
-    people.get(k).entries.push({ session: s, role, paper });
+    const entry = { session: s, role, paper, affiliation: p.affiliation, person: k };
+    if (!people.has(k)) people.set(k, { name: p.name, affiliations: new Set(), entries: [] });
+    people.get(k).entries.push(entry);
+    if (!p.affiliation) return;
+    people.get(k).affiliations.add(p.affiliation);
+    const a = slug(p.affiliation);
+    if (!affiliations.has(a)) affiliations.set(a, { name: p.affiliation, people: new Set(), entries: [] });
+    affiliations.get(a).people.add(k);
+    affiliations.get(a).entries.push(entry);
   };
   s.chair.forEach((p) => add(p, "Chair"));
   s.participants.forEach((pp) => pp.names.forEach((p) => add(p, pp.title ? "Presenter" : "Participant", pp.title)));
   s.discussants.forEach((p) => add(p, "Discussant"));
+}
+
+// Index of people and schools by name, for the "People" and "Schools" lists above search results.
+const entityIndex = new MiniSearch({
+  fields: ["name"],
+  storeFields: ["kind", "key"],
+  searchOptions: { prefix: true, fuzzy: 0.15, combineWith: "AND" },
+});
+entityIndex.addAll([
+  ...[...people].map(([key, p]) => ({ id: "p:" + key, kind: "person", key, name: p.name })),
+  ...[...affiliations].map(([key, a]) => ({ id: "a:" + key, kind: "aff", key, name: a.name })),
+]);
+const sessionCount = (entries) => new Set(entries.map((e) => e.session.id)).size;
+const plural = (n, word) => `${n} ${n === 1 ? word : word === "person" ? "people" : word + "s"}`;
+
+function entityHits(q) {
+  const hits = entityIndex.search(q);
+  const ps = hits.filter((h) => h.kind === "person").slice(0, 8).map((h) => people.get(h.key));
+  const as = hits.filter((h) => h.kind === "aff").slice(0, 6).map((h) => [h.key, affiliations.get(h.key)]);
+  const nP = hits.filter((h) => h.kind === "person").length, nA = hits.length - nP;
+  const more = (n, shown) => n > shown ? `<li class="muted">+${n - shown} more</li>` : "";
+  let html = "";
+  if (ps.length) html += `<section class="entities"><h2>People</h2><ul>${ps.map((p) =>
+    `<li><a href="#/person/${esc(slug(p.name))}">${highlight(p.name)}</a>
+      <span class="muted">${esc([...p.affiliations].join("; "))}${p.affiliations.size ? " · " : ""}${plural(sessionCount(p.entries), "session")}</span></li>`).join("")}${more(nP, ps.length)}</ul></section>`;
+  if (as.length) html += `<section class="entities"><h2>Schools &amp; organizations</h2><ul>${as.map(([k, a]) =>
+    `<li><a href="#/affiliation/${esc(k)}">${highlight(a.name)}</a>
+      <span class="muted">${plural(a.people.size, "person")} · ${plural(sessionCount(a.entries), "session")}</span></li>`).join("")}${more(nA, as.length)}</ul></section>`;
+  return html;
 }
 
 const uniq = (xs) => [...new Set(xs)].filter(Boolean).sort((a, b) => a.localeCompare(b));
@@ -251,7 +289,7 @@ async function renderHome(params) {
   const note = effective !== mode
     ? (modelState === "loading" ? " · keyword results for now; semantic search is loading" : " · keyword results")
     : ` · ${mode} search`;
-  view.innerHTML = `<p class="result-summary">${groups.length} matching sessions${esc(note)}</p>` +
+  view.innerHTML = entityHits(q) + `<p class="result-summary">${plural(groups.length, "matching session")}${esc(note)}</p>` +
     (groups.map((g) => card(g.session, g.papers)).join("") || `<p class="muted">No matches. Try different words${mode === "keyword" ? " or semantic search" : ""}.</p>`);
 }
 
@@ -290,9 +328,42 @@ function renderPerson(key) {
   view.innerHTML = `<article class="session-detail">
     <a class="back" href="javascript:history.back()">← Back</a>
     <h1>${esc(p.name)}</h1>
+    ${p.affiliations.size ? `<p class="affs">${[...p.affiliations].map(affLink).join("; ")}</p>` : ""}
     <p class="muted">${entries.length} appearance${entries.length === 1 ? "" : "s"}</p>
     ${entries.map((e) => `<article class="card">${star(e.session)}<div class="meta"><strong>${esc(e.role)}</strong><span>${esc(e.session.day)} ${esc(timeRange(e.session))}</span><span>${esc(e.session.location)}</span></div>
       <h3><a href="#/session/${esc(e.session.id)}">${esc(e.session.title)}</a></h3>${e.paper ? `<div class="authors">${esc(e.paper)}</div>` : ""}</article>`).join("")}
+  </article>`;
+  window.scrollTo(0, 0);
+}
+
+function renderAffiliation(key) {
+  filtersEl.hidden = true;
+  terms = [];
+  const a = affiliations.get(key);
+  if (!a) { view.innerHTML = `<p>School or organization not found. <a href="#/">Back to the program</a></p>`; return; }
+  document.title = `${a.name} · SPSA 2027`;
+  const bySession = new Map();
+  for (const e of a.entries) {
+    if (!bySession.has(e.session.id)) bySession.set(e.session.id, { session: e.session, who: [] });
+    bySession.get(e.session.id).who.push(e);
+  }
+  const list = sorted.filter((s) => bySession.has(s.id));
+  let html = "", day = null;
+  for (const s of list) {
+    if (s.date !== day) { day = s.date; html += `<h2 class="day-heading">${esc(dateLabel(s.date))}</h2>`; }
+    const who = bySession.get(s.id).who.map((e) =>
+      `<a href="#/person/${esc(e.person)}">${esc(people.get(e.person).name)}</a> <span class="muted">(${esc(e.role.toLowerCase())})</span>`);
+    html += card(s).replace("</article>", `<p class="who">${[...new Set(who)].join(", ")}</p></article>`);
+  }
+  const roster = [...a.people].map((k) => people.get(k)).sort((x, y) =>
+    x.name.split(" ").at(-1).localeCompare(y.name.split(" ").at(-1)) || x.name.localeCompare(y.name));
+  view.innerHTML = `<article class="session-detail">
+    <a class="back" href="javascript:history.back()">← Back</a>
+    <h1>${esc(a.name)}</h1>
+    <p class="muted">${plural(a.people.size, "person")} · ${plural(list.length, "session")}</p>
+    <section><h2>People</h2><ul class="roster">${roster.map((p) =>
+      `<li><a href="#/person/${esc(slug(p.name))}">${esc(p.name)}</a></li>`).join("")}</ul></section>
+    <section><h2>Sessions</h2>${html}</section>
   </article>`;
   window.scrollTo(0, 0);
 }
@@ -380,6 +451,7 @@ async function render() {
   else if (kind === "person") renderPerson(arg);
   else if (kind === "topic") renderTopic(arg, params);
   else if (kind === "my") renderMy(params);
+  else if (kind === "affiliation") renderAffiliation(arg);
   else await renderHome(params);
   view.querySelectorAll("[data-save]").forEach(syncStar);
 }

@@ -144,6 +144,20 @@ h1, h2, h3 { line-height: 1.25; }
 .conflict { margin: 6px 0 0; font: 0.85rem system-ui, sans-serif; color: #b4442a; }
 .conflict a { color: inherit; }
 
+.entities { margin: 14px 0 4px; }
+.entities h2 { font: 600 0.8rem system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 4px; }
+.entities ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.entities li { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 0.95rem; }
+.entities li.muted { border-style: dashed; font: 0.85rem system-ui, sans-serif; }
+.entities li span { font: 0.8rem system-ui, sans-serif; margin-left: 4px; }
+a.aff { color: var(--muted); text-decoration: none; }
+a.aff:hover { color: var(--accent); text-decoration: underline; }
+.affs { margin: 0 0 4px; }
+.affs a.aff { font-size: 1.05rem; }
+.roster { list-style: none; padding: 0; margin: 0; columns: 3 180px; }
+.who { margin: 6px 0 0; font: 0.88rem system-ui, sans-serif; }
+.who a { color: var(--text); }
+
 mark { background: var(--mark); color: inherit; padding: 0 1px; border-radius: 2px; }
 
 .site-footer { color: var(--muted); font: 0.8rem system-ui, sans-serif; padding-top: 24px; padding-bottom: 32px; }
