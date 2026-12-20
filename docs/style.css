@@ -158,6 +158,21 @@ a.aff:hover { color: var(--accent); text-decoration: underline; }
 .who { margin: 6px 0 0; font: 0.88rem system-ui, sans-serif; }
 .who a { color: var(--text); }
 
+.nav-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.chg-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.chg-filters .btn { text-decoration: none; }
+.chg-filters .btn.on { background: var(--accent); color: var(--surface); }
+.chg { list-style: none; padding: 0; margin: 8px 0 0; font-size: 0.95rem; }
+.chg li { margin: 4px 0; padding-left: 14px; border-left: 3px solid var(--border); }
+.chg li.chg-add { border-left-color: #2f8f5b; }
+.chg li.chg-del { border-left-color: #b4442a; }
+.chg li.chg-move { border-left-color: #d89b00; }
+.chg b { font: 600 0.85rem system-ui, sans-serif; }
+.card.change.removed h3 { color: var(--muted); }
+.notice { background: var(--accent-soft); border-radius: 8px; padding: 8px 12px; margin: 8px 0; font: 0.9rem system-ui, sans-serif; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.changed-flag { margin: 6px 0 0; font: 0.85rem system-ui, sans-serif; }
+.session-changes .chg { margin-top: 4px; }
+
 mark { background: var(--mark); color: inherit; padding: 0 1px; border-radius: 2px; }
 
 .site-footer { color: var(--muted); font: 0.8rem system-ui, sans-serif; padding-top: 24px; padding-bottom: 32px; }

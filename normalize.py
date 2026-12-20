@@ -49,6 +49,20 @@ NAME_ALIASES = {
 # Abbreviations and typos -> the full name used elsewhere in the program.
 AFFILIATION_ALIASES = {
     "-": None,
+    "N/A": None,
+    "BYU": "Brigham Young University",
+    "FSU": "Florida State University",
+    "JMU": "James Madison University",
+    "MIT": "Massachusetts Institute of Technology",
+    "NCAT": "North Carolina A&T State University",
+    "NYU": "New York University",
+    "UCF": "University of Central Florida",
+    "UCLA": "University of California, Los Angeles",
+    "UGA": "University of Georgia",
+    "UMBC": "University of Maryland Baltimore County",
+    "UVA": "University of Virginia",
+    "A&M Texarkana": "Texas A&M University-Texarkana",
+    "st edwards university": "St. Edward's University",
     "LSU": "Louisiana State University",
     "UNC Chapel Hill": "University of North Carolina at Chapel Hill",
     "UNC Charlotte": "University of North Carolina at Charlotte",
@@ -69,6 +83,8 @@ AFFILIATION_ALIASES = {
     "North Carolina Agriculture and Technical State University": "North Carolina A&T State University",
     "North Carolina Agriculture & Technical State University": "North Carolina A&T State University",
     "North Carolina A & T State University": "North Carolina A&T State University",
+    "North Carolina A&T": "North Carolina A&T State University",
+    "North Carolina A and T": "North Carolina A&T State University",
     "State and Local Innovation, The Federation of American Scientist":
         "State and Local Innovation, The Federation of American Scientists",
 }
@@ -228,7 +244,9 @@ def normalize(sessions, log=None):
         a = (p["affiliation"] or "").strip() or None
         if a in AFFILIATION_ALIASES:
             a = AFFILIATION_ALIASES[a]
-        if a and a.isupper():  # "TEXAS TECH UNIVERSITY"; short words like "UC" stay
+        # "TEXAS TECH UNIVERSITY" -> "Texas Tech University"; a lone acronym ("ESADE")
+        # and short words like "UC" stay as written.
+        if a and a.isupper() and len(a.split()) > 1:
             small = {"of", "and", "at", "the", "in", "for"}
             a = " ".join(w.lower() if i and w.lower() in small else
                          w if len(w) <= 2 and w.lower() not in small else cap_word(w)

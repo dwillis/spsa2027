@@ -54,6 +54,12 @@ const [sessions, units, meta, vecBuf] = await Promise.all([
   fetch("data/embeddings.json").then((r) => r.json()),
   fetch("data/embeddings.bin").then((r) => r.arrayBuffer()),
 ]);
+// Changes from the previous version of the program (optional).
+const changelog = await fetch("data/changes.json").then((r) => r.ok ? r.json() : null).catch(() => null);
+const changeLog = changelog?.entries || [];
+const changesById = new Map(changeLog.filter((e) => e.id).map((e) => [e.id, e]));
+const renamedIds = new Map(changeLog.filter((e) => e.old_id && e.id).map((e) => [e.old_id, e.id]));
+const removedById = new Map(changeLog.filter((e) => e.kind === "removed").map((e) => [e.old_id, e]));
 const search = new Search(sessions, units, meta, vecBuf);
 const byId = search.byId;
 
@@ -113,13 +119,19 @@ const locations = uniq(sessions.map((s) => s.location));
 
 // ---------- my schedule (saved sessions, kept in this browser) ----------
 const SAVE_KEY = "spsa2027:saved";
+// Saved ids from an earlier version follow sessions that moved or were renamed;
+// ones whose session was dropped are kept aside until the visitor dismisses the notice.
+const migrateId = (id) => renamedIds.get(id) || id;
+let savedGone = [];
 function loadSaved() {
-  try { return new Set(JSON.parse(localStorage.getItem(SAVE_KEY) || "[]").filter((id) => byId.has(id))); }
-  catch { return new Set(); }
+  let raw = [];
+  try { raw = JSON.parse(localStorage.getItem(SAVE_KEY) || "[]"); } catch { /* ignore */ }
+  savedGone = raw.filter((id) => removedById.has(id));
+  return new Set(raw.map(migrateId).filter((id) => byId.has(id)));
 }
 let saved = loadSaved();
 function persist() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify([...saved])); } catch { /* private mode: keep in memory */ }
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify([...saved, ...savedGone])); } catch { /* private mode: keep in memory */ }
   updateNav();
 }
 function toggleSaved(id) {
@@ -314,6 +326,8 @@ function renderSession(id, params) {
     ${list(s.chair.length > 1 ? "Chairs" : "Chair", s.chair)}
     ${papers}
     ${list(s.discussants.length > 1 ? "Discussants" : "Discussant", s.discussants)}
+    ${changesById.has(s.id) ? `<section class="session-changes"><h2>Changed in program ${esc(changelog.to)}</h2>
+      <ul class="chg">${changeItems(changesById.get(s.id)).join("")}</ul></section>` : ""}
     ${similar.length ? `<section><h2>Similar sessions</h2>${similar.map((x) => card(x)).join("")}</section>` : ""}
   </article>`;
   window.scrollTo(0, 0);
@@ -368,10 +382,85 @@ function renderAffiliation(key) {
   window.scrollTo(0, 0);
 }
 
+// ---------- changes from the previous version ----------
+const shortDay = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { weekday: "short" });
+const slotText = ([d, a, b]) => `${shortDay(d)} ${a}–${b}`;
+const listText = (xs) => xs.map(esc).join("; ");
+const paperLine = (p) => `${p.title ? `“${esc(p.title)}”` : "Participant"}${p.names.length ? ` <span class="authors">— ${listText(p.names)}</span>` : ""}`;
+
+function changeItems(e) {
+  if (e.kind === "added") return [`<li class="chg-add">New session</li>`];
+  if (e.kind === "removed") return [`<li class="chg-del">Removed from the program (was ${esc(shortDay(e.date))} ${esc(e.start_time)}–${esc(e.end_time)}, ${esc(e.location)})</li>`];
+  const out = [];
+  for (const c of e.changes) {
+    if (c.field === "time") out.push(`<li class="chg-move"><b>Time:</b> ${esc(slotText(c.from))} → ${esc(slotText(c.to))}</li>`);
+    else if (c.field === "location") out.push(`<li class="chg-move"><b>Room:</b> ${esc(c.from)} → ${esc(c.to)}</li>`);
+    else if (c.field === "title") out.push(`<li><b>Renamed</b> from “${esc(c.from)}”</li>`);
+    else if (c.field === "topic") out.push(`<li><b>Topic:</b> ${esc(c.from)} → ${esc(c.to)}</li>`);
+    else if (c.field === "description") out.push(`<li><b>Description</b> ${!c.to ? "removed" : !c.from ? "added" : "updated"}</li>`);
+    else if (c.field === "chair" || c.field === "discussants") {
+      const label = c.field === "chair" ? "Chair" : "Discussant";
+      c.added.forEach((x) => out.push(`<li class="chg-add"><b>${label} added:</b> ${esc(x)}</li>`));
+      c.removed.forEach((x) => out.push(`<li class="chg-del"><b>${label} removed:</b> ${esc(x)}</li>`));
+    } else if (c.field === "papers") {
+      c.added.forEach((p) => out.push(`<li class="chg-add"><b>Paper added:</b> ${paperLine(p)}</li>`));
+      c.removed.forEach((p) => out.push(`<li class="chg-del"><b>Paper withdrawn:</b> ${paperLine(p)}</li>`));
+    } else if (c.field === "authors") {
+      out.push(`<li><b>Authors changed</b> on “${esc(c.paper)}”:${c.added.length ? ` added ${listText(c.added)}` : ""}${c.added.length && c.removed.length ? ";" : ""}${c.removed.length ? ` removed ${listText(c.removed)}` : ""}</li>`);
+    }
+  }
+  return out;
+}
+
+const CHANGE_FILTERS = [
+  ["", "All changes"],
+  ["schedule", "Time & room", (e) => e.kind !== "changed" || e.changes.some((c) => ["time", "location", "title"].includes(c.field))],
+  ["papers", "Papers", (e) => e.kind === "changed" && e.changes.some((c) => c.field === "papers" || c.field === "authors")],
+  ["people", "Chairs & discussants", (e) => e.kind === "changed" && e.changes.some((c) => c.field === "chair" || c.field === "discussants")],
+  ["mine", "My schedule", (e) => saved.has(e.id) || savedGone.includes(e.old_id)],
+];
+
+function renderChanges(params) {
+  filtersEl.hidden = true;
+  terms = [];
+  document.title = "What's changed · SPSA 2027";
+  if (!changelog) { view.innerHTML = `<p>No change list is available. <a href="#/">Back to the program</a></p>`; return; }
+  const show = params.get("show") || "";
+  const test = CHANGE_FILTERS.find(([k]) => k === show)?.[2] || (() => true);
+  const list = changeLog.filter(test);
+
+  const count = (f) => changeLog.reduce((n, e) => n + (e.changes || []).filter((c) => c.field === "papers")
+    .reduce((m, c) => m + c[f].length, 0), 0);
+  const changed = changeLog.filter((e) => e.kind === "changed");
+  const moved = changed.filter(CHANGE_FILTERS[1][2]).length;
+  const removed = changeLog.filter((e) => e.kind === "removed").length;
+  const added = changeLog.filter((e) => e.kind === "added").length;
+  let html = "", day = null;
+  for (const e of list) {
+    if (e.date !== day) { day = e.date; html += `<h2 class="day-heading">${esc(dateLabel(e.date))}</h2>`; }
+    const s = e.id && byId.get(e.id);
+    html += `<article class="card change ${e.kind}">${s ? star(s) : ""}
+      <h3>${s ? `<a href="#/session/${esc(s.id)}">${esc(s.title)}</a>` : `<s>${esc(e.title)}</s>`}</h3>
+      ${s ? `<div class="meta"><span>${esc(s.day)} ${esc(timeRange(s))}</span><span>${esc(s.location)}</span><span>${esc(s.topic)}</span></div>`
+          : `<div class="meta"><span>${esc(e.topic)}</span></div>`}
+      <ul class="chg">${changeItems(e).join("")}</ul></article>`;
+  }
+  view.innerHTML = `<article class="session-detail">
+    <h1>What's changed</h1>
+    <p class="muted">From program ${esc(changelog.from)} to ${esc(changelog.to)}:
+      ${plural(changed.length, "session")} changed${added ? `, ${added} added` : ""}${removed ? `, ${removed} removed` : ""}.
+      ${moved} changed time, room or title; ${plural(count("added"), "paper")} added and ${plural(count("removed"), "paper")} withdrawn.</p>
+    <div class="chg-filters" role="group" aria-label="Show">${CHANGE_FILTERS.map(([k, label]) =>
+      `<a class="btn${k === show ? " on" : ""}" href="#/changes${k ? "?show=" + k : ""}">${label}</a>`).join("")}</div>
+    ${html || `<p class="muted">${show === "mine" ? "None of your saved sessions changed." : "Nothing in this group."}</p>`}
+  </article>`;
+  window.scrollTo(0, 0);
+}
+
 function renderMy(params) {
   filtersEl.hidden = true;
   terms = [];
-  const shared = (params.get("ids") || "").split(",").filter((id) => byId.has(id));
+  const shared = (params.get("ids") || "").split(",").map(migrateId).filter((id) => byId.has(id));
   const viewingShared = params.has("ids");
   const ids = viewingShared ? shared : [...saved];
   const list = sorted.filter((s) => ids.includes(s.id));
@@ -381,7 +470,8 @@ function renderMy(params) {
   for (const s of list) {
     if (s.date !== day) { day = s.date; html += `<h2 class="day-heading">${esc(dateLabel(s.date))}</h2>`; }
     const clash = list.filter((o) => overlaps(s, o));
-    html += card(s).replace("</article>", clash.length
+    const changed = !viewingShared && changesById.has(s.id) ? `<p class="changed-flag"><a href="#/session/${esc(s.id)}">Changed in ${esc(changelog.to)}</a></p>` : "";
+    html += card(s).replace("</article>", changed + "</article>").replace("</article>", clash.length
       ? `<p class="conflict">Overlaps with ${clash.map((o) => `<a href="#/session/${esc(o.id)}">${esc(o.title)}</a>`).join(", ")}</p></article>`
       : "</article>");
   }
@@ -403,13 +493,27 @@ function renderMy(params) {
          </div>`
       : "";
 
+  const changedMine = viewingShared ? [] : list.filter((s) => changesById.has(s.id));
+  const notices = viewingShared ? "" : [
+    savedGone.length ? `<div class="notice">No longer in the program: ${savedGone.map((id) => `<s>${esc(removedById.get(id).title)}</s>`).join(", ")}.
+      <button class="btn subtle" id="dismiss-gone">Remove from my schedule</button></div>` : "",
+    changedMine.length ? `<div class="notice">${plural(changedMine.length, "saved session")} changed in program ${esc(changelog.to)}.
+      <a href="#/changes?show=mine">See what changed</a></div>` : "",
+  ].join("");
+
   view.innerHTML = `<article class="session-detail">
     <h1>${viewingShared ? "Shared schedule" : "My schedule"}</h1>
+    ${notices}
     ${actions}
     ${html || (viewingShared ? `<p class="muted">This link has no sessions in it.</p>`
       : `<p class="muted">No sessions saved yet. Tap ☆ on any session to add it here.</p>`)}
   </article>`;
 
+  $("#dismiss-gone")?.addEventListener("click", () => {
+    savedGone = [];
+    persist();
+    render();
+  });
   $("#import-shared")?.addEventListener("click", () => {
     shared.forEach((id) => saved.add(id));
     persist();
@@ -447,7 +551,12 @@ async function render() {
   const { parts, params } = parseHash();
   const [kind, arg] = parts;
   document.title = "SPSA 2027 Program";
+  if (kind === "session" && !byId.has(arg) && renamedIds.has(arg)) {
+    history.replaceState(null, "", `#/session/${renamedIds.get(arg)}`);
+    return render();
+  }
   if (kind === "session") renderSession(arg, params);
+  else if (kind === "changes") renderChanges(params);
   else if (kind === "person") renderPerson(arg);
   else if (kind === "topic") renderTopic(arg, params);
   else if (kind === "my") renderMy(params);
