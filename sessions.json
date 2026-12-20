@@ -88,24 +88,16 @@
     "day": "Thursday",
     "date": "2027-01-14",
     "start_time": "08:00",
-    "end_time": "18:00",
-    "location": "Spotted Curlew",
-    "title": "Student Lounge - Thursday",
-    "topic": "Meetings",
-    "chair": [],
-    "participants": [],
-    "discussants": [],
-    "description": "A lounge available for all students (both graduate and undergraduate) to take a break and enjoy light refreshments."
-  },
-  {
-    "day": "Thursday",
-    "date": "2027-01-14",
-    "start_time": "08:00",
     "end_time": "09:20",
     "location": "Banyan",
     "title": "Hot Button Topics and Culture Wars (II)",
     "topic": "Public Opinion",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Kirby Goidel",
+        "affiliation": "Texas A&M University"
+      }
+    ],
     "participants": [
       {
         "title": "From Support to Second Thoughts: Latino Voter Remorse after the 2024 Presidential Election in Texas",
@@ -125,7 +117,7 @@
           },
           {
             "name": "CJ Scheick",
-            "affiliation": "PhD Candidate"
+            "affiliation": "University of Houston"
           }
         ]
       },
@@ -243,15 +235,6 @@
             "affiliation": "University of Arkansas"
           }
         ]
-      },
-      {
-        "title": "Direct Democracy Under Constraint: Citizen Learning, Procedural Resistance, and Democratic Defense in Arkansas",
-        "names": [
-          {
-            "name": "Gail Choate",
-            "affiliation": "Hendrix College"
-          }
-        ]
       }
     ],
     "discussants": [
@@ -274,7 +257,12 @@
     "location": "Chart Room",
     "title": "Building Professional Competencies through Political Science Education",
     "topic": "Teaching Political Science",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Andrea K Eckelman",
+        "affiliation": "University of Montevallo"
+      }
+    ],
     "participants": [
       {
         "title": "Coaching with Compassion in Public Service Leadership Education",
@@ -282,15 +270,6 @@
           {
             "name": "Shawn Erik Schooley",
             "affiliation": "Bemidji State University"
-          }
-        ]
-      },
-      {
-        "title": "Developing an Appellate Advocacy Program: Lessons Learned in Moot Court",
-        "names": [
-          {
-            "name": "Julie Raines",
-            "affiliation": "Marist University"
           }
         ]
       },
@@ -337,7 +316,12 @@
     "location": "Citrus",
     "title": "Authoritarian Power, Repression, and Resilience",
     "topic": "Comparative Politics of Developing Areas",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Mohammad Sayyadi",
+        "affiliation": "Florida International University"
+      }
+    ],
     "participants": [
       {
         "title": "Authoritarian Resilience and Civil Society Constraints in Pre- and Post-Arab Spring States: Rethinking State–Society Dynamics and Regional Stability in the MENA Region",
@@ -345,24 +329,6 @@
           {
             "name": "stacey Erin Pollard",
             "affiliation": "National Defense University - National Intelligence College"
-          }
-        ]
-      },
-      {
-        "title": "Differential Authoritarian Governmentality in Morocco after 2011: Toward a Maghreb Comparison",
-        "names": [
-          {
-            "name": "MOHAMED AIT BELA",
-            "affiliation": "Ibnou zohr University"
-          }
-        ]
-      },
-      {
-        "title": "Elite training in wartime Russia",
-        "names": [
-          {
-            "name": "Dima Kortukov",
-            "affiliation": "University of Alabama"
           }
         ]
       },
@@ -403,6 +369,19 @@
     ],
     "participants": [
       {
+        "title": "Developing a Maritime Security Index (MSI) to Compare Maritime Resilience and Policy Impacts Across U.S. Jurisdictions",
+        "names": [
+          {
+            "name": "Isabella Versace",
+            "affiliation": "College of Charleston"
+          },
+          {
+            "name": "Jun Li",
+            "affiliation": "College of Charleston"
+          }
+        ]
+      },
+      {
         "title": "When Markets Price What Voters Won't: How Climate Exposure and the Cost of Capital Move Climate Policy",
         "names": [
           {
@@ -436,22 +415,26 @@
             "affiliation": "Arizona State University"
           }
         ]
-      },
-      {
-        "title": "Developing a Maritime Security Index (MSI) to Compare Maritime Resilience and Policy Impacts Across U.S. Jurisdictions",
-        "names": [
-          {
-            "name": "Isabella Versace",
-            "affiliation": "College of Charleston"
-          },
-          {
-            "name": "Jun Li",
-            "affiliation": "College of Charleston"
-          }
-        ]
       }
     ],
-    "discussants": [],
+    "discussants": [
+      {
+        "name": "Maurice Hirt",
+        "affiliation": "University of Oxford"
+      },
+      {
+        "name": "Christopher Reenock",
+        "affiliation": "Florida State University"
+      },
+      {
+        "name": "Jun Li",
+        "affiliation": "College of Charleston"
+      },
+      {
+        "name": "Salvador Meneses Requena",
+        "affiliation": "Arizona State University"
+      }
+    ],
     "description": "This panel contains papers that examine policy interventions and response to environmental challenges such as climate change and land conservation. It focuses on implications for environmental governance more broadly, including community resilience and sustainability."
   },
   {
@@ -618,12 +601,7 @@
     "location": "Jasmine",
     "title": "Arms and the Political Economy of Military Power",
     "topic": "International Conflict and Security",
-    "chair": [
-      {
-        "name": "Andrew Boutton",
-        "affiliation": "University of Central Florida"
-      }
-    ],
+    "chair": [],
     "participants": [
       {
         "title": "Arms Control in Space: An International Perspective",
@@ -868,19 +846,6 @@
     "topic": "Political Psychology",
     "chair": [],
     "participants": [
-      {
-        "title": "Beyond Support and Opposition: The Structure of Attitudes Toward Artificial Intelligence in France",
-        "names": [
-          {
-            "name": "Stefano Camatarri",
-            "affiliation": "Catholic University of Louvain"
-          },
-          {
-            "name": "Marta Gallina",
-            "affiliation": "Catholic University of Lille"
-          }
-        ]
-      },
       {
         "title": "Bullions to Bitcoin: An Analysis of Hard Money Rhetoric",
         "names": [
@@ -1372,6 +1337,19 @@
   {
     "day": "Thursday",
     "date": "2027-01-14",
+    "start_time": "09:00",
+    "end_time": "17:00",
+    "location": "Spotted Curlew",
+    "title": "Student Lounge - Thursday",
+    "topic": "Meetings",
+    "chair": [],
+    "participants": [],
+    "discussants": [],
+    "description": "A lounge available for all students (both graduate and undergraduate) to take a break and enjoy light refreshments."
+  },
+  {
+    "day": "Thursday",
+    "date": "2027-01-14",
     "start_time": "09:30",
     "end_time": "10:50",
     "location": "Banyan",
@@ -1436,12 +1414,29 @@
             "affiliation": "University of Central Florida"
           }
         ]
+      },
+      {
+        "title": "Philanthrophic attitudes of American adults towards children affected by modern-day conflicts",
+        "names": [
+          {
+            "name": "Jessi Hanson-DeFusco",
+            "affiliation": "Lawrence Technological University"
+          },
+          {
+            "name": "Ashley Fox",
+            "affiliation": "University at Albany, SUNY, Department of Public Administration and Policy"
+          },
+          {
+            "name": "Tuba Agartan",
+            "affiliation": "Providence College"
+          }
+        ]
       }
     ],
     "discussants": [
       {
-        "name": "Yeon Grace Park",
-        "affiliation": "Stetson University"
+        "name": "Bethany Lacina",
+        "affiliation": "University of Rochester"
       }
     ]
   },
@@ -1475,15 +1470,6 @@
           {
             "name": "MUGE UGUZ",
             "affiliation": "George Washington University"
-          }
-        ]
-      },
-      {
-        "title": "Who Shapes the Candidate Pool? Party Leaders’ Preferences and Nomination Decisions in Finnish Municipal Politics",
-        "names": [
-          {
-            "name": "Tuomas Kari",
-            "affiliation": "VATT Institute for Economic Research"
           }
         ]
       },
@@ -1593,7 +1579,12 @@
     "location": "Citrus",
     "title": "Corruption, Accountability, and State Capacity",
     "topic": "Comparative Politics of Developing Areas",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Shannon Smithey",
+        "affiliation": "Westminster College"
+      }
+    ],
     "participants": [
       {
         "title": "After the storm: crises, citizens and the state",
@@ -1645,7 +1636,12 @@
         ]
       }
     ],
-    "discussants": []
+    "discussants": [
+      {
+        "name": "Shannon Smithey",
+        "affiliation": "Westminster College"
+      }
+    ]
   },
   {
     "day": "Thursday",
@@ -1995,15 +1991,6 @@
     ],
     "participants": [
       {
-        "title": "Assessing Revisionist Orientations",
-        "names": [
-          {
-            "name": "Victor Sanchez",
-            "affiliation": "University of Central Florida"
-          }
-        ]
-      },
-      {
         "title": "A Theory of the Rise and Fall of Great Powers",
         "names": [
           {
@@ -2040,6 +2027,15 @@
           {
             "name": "Golam Robbani",
             "affiliation": "The Hague University of Applied Sciences, The Netherlands"
+          }
+        ]
+      },
+      {
+        "title": "Assessing Revisionist Orientations",
+        "names": [
+          {
+            "name": "Victor Sanchez",
+            "affiliation": "University of Central Florida"
           }
         ]
       }
@@ -2247,15 +2243,6 @@
     ],
     "participants": [
       {
-        "title": "John Calvin on Civility and How We Should Speak to Each Other",
-        "names": [
-          {
-            "name": "Kevin Pybas",
-            "affiliation": "Missouri State University"
-          }
-        ]
-      },
-      {
         "title": "Robert Browne and the Complexities of Congruence",
         "names": [
           {
@@ -2291,15 +2278,6 @@
     "topic": "Political Psychology",
     "chair": [],
     "participants": [
-      {
-        "title": "Authoritarianism and Affective Polarization in the United States",
-        "names": [
-          {
-            "name": "Dorine Samuella Tyr",
-            "affiliation": "University of Idaho"
-          }
-        ]
-      },
       {
         "title": "Partisanizing Racial Boundaries: The Conditional Spillover of Affective Polarization into Racial Group Evaluations",
         "names": [
@@ -2804,7 +2782,12 @@
     "location": "Chart Room",
     "title": "Digitized Democracy",
     "topic": "Information, Technology & Politics/Information Technology and Politics",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Michael McGregor",
+        "affiliation": "Toronto Metropolitan Univerity"
+      }
+    ],
     "participants": [
       {
         "title": "Silicon Sampling and Voting Behaviour in Canada: Theory or Anarchy?",
@@ -3144,8 +3127,7 @@
         ]
       }
     ],
-    "discussants": [],
-    "description": "Do voters still punish misconduct in a polarized era? These papers use experiments and observational data on scandals, election denial, party-versus-policy tradeoffs, and down-ballot dropoff to show how partisan and leader loyalty can weaken electoral accountability."
+    "discussants": []
   },
   {
     "day": "Thursday",
@@ -3255,8 +3237,8 @@
     ],
     "discussants": [
       {
-        "name": "G Doug Davis",
-        "affiliation": "Troy University"
+        "name": "Joseph Downing",
+        "affiliation": "Aston University"
       }
     ]
   },
@@ -3413,15 +3395,6 @@
         ]
       },
       {
-        "title": "Theorizing Abolition from Above the Veil: The Cercle Harmonique and the Spirits of Reconstruction",
-        "names": [
-          {
-            "name": "Noah Blakemore Briggs",
-            "affiliation": "University of Illinois at Chicago"
-          }
-        ]
-      },
-      {
         "title": "The Theory and Practice of Political Abolitionism: William Goodell, the Constitution, and the Liberty Party",
         "names": [
           {
@@ -3436,6 +3409,15 @@
           {
             "name": "Walker Frizzell",
             "affiliation": "Hillsdale College"
+          }
+        ]
+      },
+      {
+        "title": "Theorizing Abolition from Above the Veil: The Cercle Harmonique and the Spirits of Reconstruction",
+        "names": [
+          {
+            "name": "Noah Blakemore Briggs",
+            "affiliation": "University of Illinois at Chicago"
           }
         ]
       }
@@ -3457,8 +3439,8 @@
     "topic": "Public Policy",
     "chair": [
       {
-        "name": "Vaiva Kalesnikaite",
-        "affiliation": "Clemson University"
+        "name": "Thad Kousser",
+        "affiliation": "University of California San Diego"
       }
     ],
     "participants": [
@@ -3481,15 +3463,6 @@
           {
             "name": "Lucy Rothe",
             "affiliation": "The University of Alabama"
-          }
-        ]
-      },
-      {
-        "title": "Direct Democracy, Legislative Response, and the Politics of Medicaid Expansion",
-        "names": [
-          {
-            "name": "Kathleen M Ferraiolo",
-            "affiliation": "James Madison University"
           }
         ]
       },
@@ -3581,10 +3554,23 @@
     "chair": [
       {
         "name": "Amanda D Clark",
-        "affiliation": "Florida International University"
+        "affiliation": "University of Vermont"
       }
     ],
     "participants": [
+      {
+        "title": "Where the Federal Government Builds Capacity: Need, Politics, and the Geography of Hiring",
+        "names": [
+          {
+            "name": "Fred Gui",
+            "affiliation": "LSU"
+          },
+          {
+            "name": "Huchen Liu",
+            "affiliation": "University of Nebraska at Omaha"
+          }
+        ]
+      },
       {
         "title": "Revisiting Rulemaking Delays: A Multi-State Examination of Rulemaking Timing",
         "names": [
@@ -3600,19 +3586,6 @@
           {
             "name": "Soon Young KWON",
             "affiliation": "Princeton University"
-          }
-        ]
-      },
-      {
-        "title": "Where the Federal Government Builds Capacity: Need, Politics, and the Geography of Hiring",
-        "names": [
-          {
-            "name": "Fred Gui",
-            "affiliation": "LSU"
-          },
-          {
-            "name": "Huchen Liu",
-            "affiliation": "University of Nebraska at Omaha"
           }
         ]
       }
@@ -3870,7 +3843,7 @@
         "names": [
           {
             "name": "Katelan Hudson",
-            "affiliation": "University of Pittshurgh"
+            "affiliation": "University of Pittsburgh"
           }
         ]
       },
@@ -3964,12 +3937,7 @@
     "location": "Citrus",
     "title": "Leadership and the Sources of Conflict Behaviors",
     "topic": "International Conflict and Security",
-    "chair": [
-      {
-        "name": "Victor Sanchez",
-        "affiliation": "University of Central Florida"
-      }
-    ],
+    "chair": [],
     "participants": [
       {
         "title": "Autocrats' Sense of Security and Interstate Conflict Initiation",
@@ -4021,7 +3989,12 @@
         ]
       }
     ],
-    "discussants": []
+    "discussants": [
+      {
+        "name": "Nathan McCoslin",
+        "affiliation": "Texas A&M University"
+      }
+    ]
   },
   {
     "day": "Thursday",
@@ -4031,7 +4004,12 @@
     "location": "Compass Room",
     "title": "Stress Tests for Democracy: Corruption, Migration, Secession, and Self-Defense",
     "topic": "Comparative Politics of Industrialized Areas",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Bethany Lacina",
+        "affiliation": "University of Rochester"
+      }
+    ],
     "participants": [
       {
         "title": "Corruption and Democratic Erosion in the Post-Cold War Era",
@@ -4095,6 +4073,10 @@
       {
         "name": "Bethany Lacina",
         "affiliation": "University of Rochester"
+      },
+      {
+        "name": "André Lecours",
+        "affiliation": "University of Ottawa"
       }
     ],
     "description": "Democracies face strain from leaders who erode institutions, from contests over who belongs, and from regions that question the union itself. Five papers examine corruption and backsliding, militant democracy in Germany and France, insider-outsider politics in European migration policy, pro-local attitudes in Slovenia, and secessionism without nationalism in Alberta and Western Australia."
@@ -4178,10 +4160,6 @@
         "affiliation": "Howard University"
       },
       {
-        "name": "Regina Wagner",
-        "affiliation": "University of Alabama"
-      },
-      {
         "name": "Daniel K Banini",
         "affiliation": "Assistant Professor"
       },
@@ -4192,6 +4170,10 @@
       {
         "name": "Giovanny Daniel Pleites-Hernandez",
         "affiliation": "University of North Carolina Asheville"
+      },
+      {
+        "name": "Enrijeta Shino",
+        "affiliation": "University of Alabama"
       }
     ]
   },
@@ -4203,7 +4185,12 @@
     "location": "Horizons East",
     "title": "Campaigns and Voters in Comparative Perspective",
     "topic": "Campaigns & Elections/Campaigns and Elections",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Anita Manion",
+        "affiliation": "University of Missouri-St. Louis"
+      }
+    ],
     "participants": [
       {
         "title": "Campaigns and Democratic Evaluations",
@@ -4241,15 +4228,6 @@
         ]
       },
       {
-        "title": "No Peer Effect in Turnout Intentions in Four Field Experiments",
-        "names": [
-          {
-            "name": "Åshild A. Johnsen",
-            "affiliation": "Oslo Metropolitan University"
-          }
-        ]
-      },
-      {
         "title": "Challenging the Conventional Wisdom: The Social Bases of Independence and Statehood in Puerto Rico",
         "names": [
           {
@@ -4263,7 +4241,24 @@
         ]
       }
     ],
-    "discussants": [],
+    "discussants": [
+      {
+        "name": "Kelechi Amakoh",
+        "affiliation": "Michigan State University"
+      },
+      {
+        "name": "Marc R. Hooghe",
+        "affiliation": "Uni Louvain History"
+      },
+      {
+        "name": "Sumin Kim",
+        "affiliation": "Korea University"
+      },
+      {
+        "name": "Santos Rivera-Cardona",
+        "affiliation": "Rutgers University - New Brunswick"
+      }
+    ],
     "description": "This panel tests theories of campaigns and voting outside the mainland United States. Papers cover campaign negativity and democratic trust in Nigeria, emotional voting in Belgium, government and opposition campaign discourse in South Korea, peer effects on turnout among Norwegian conscripts, and the social bases of status preferences in Puerto Rico."
   },
   {
@@ -4335,6 +4330,10 @@
       {
         "name": "Austin Trantham",
         "affiliation": "Saint Leo University"
+      },
+      {
+        "name": "Bethany Conrad",
+        "affiliation": "Florida Gulf Coast University"
       }
     ]
   },
@@ -4346,12 +4345,7 @@
     "location": "Jasmine",
     "title": "U.S.-China Strategic Competition",
     "topic": "International Conflict and Security",
-    "chair": [
-      {
-        "name": "OMER E OZKAN",
-        "affiliation": "University of Cincinnati"
-      }
-    ],
+    "chair": [],
     "participants": [
       {
         "title": "China’s Calculated Revisionism: How Power Calculus Drives Chinese Strategic Behavior",
@@ -4543,15 +4537,6 @@
           {
             "name": "Samantha Register",
             "affiliation": "Colorado State University"
-          }
-        ]
-      },
-      {
-        "title": "Bundling the Party: Individual Predictors of Collapsing Party Aspects",
-        "names": [
-          {
-            "name": "Jacqueline Qiu",
-            "affiliation": "University of Wisconsin Madison"
           }
         ]
       },
@@ -5102,19 +5087,6 @@
     ],
     "participants": [
       {
-        "title": "Signaling Loyalty while Preserving Markets: Performative Propaganda under Economic Openness",
-        "names": [
-          {
-            "name": "Xing Chen",
-            "affiliation": "Fudan University, School of International Relations and Public Affairs"
-          },
-          {
-            "name": "Haifeng Huang",
-            "affiliation": "The Ohio State University"
-          }
-        ]
-      },
-      {
         "title": "The Social Media Bureaucracy: Intra-Regime Politics of Digital Propaganda in China",
         "names": [
           {
@@ -5129,15 +5101,6 @@
           {
             "name": "vera Yuen",
             "affiliation": "University of Hong Kong"
-          }
-        ]
-      },
-      {
-        "title": "Contradiction, Response, and Credibility: A Claim First Approach in Bangladesh",
-        "names": [
-          {
-            "name": "ISMAIL HOSSAIN",
-            "affiliation": "University of Texas at Dallas"
           }
         ]
       },
@@ -5166,30 +5129,13 @@
     "location": "Horizons East",
     "title": "Electoral Rules, Redistricting, and Representation",
     "topic": "Campaigns & Elections/Campaigns and Elections",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Joseph Anthony",
+        "affiliation": "SUNY Cortland"
+      }
+    ],
     "participants": [
-      {
-        "title": "Closing the Gender Gap in Political Ambition:",
-        "names": [
-          {
-            "name": "Jennifer L Lawless",
-            "affiliation": "University of Virginia"
-          },
-          {
-            "name": "Todd S Sechser",
-            "affiliation": "University of Virginia"
-          }
-        ]
-      },
-      {
-        "title": "Putting the Pieces Together: a Gamified Redistricting Method",
-        "names": [
-          {
-            "name": "Guy Ras",
-            "affiliation": "California State University, Sacramento"
-          }
-        ]
-      },
       {
         "title": "Ranked Choice Voting's Impact on Candidates of Color and Women in Majority-White and Plurality- White Cities and Districts",
         "names": [
@@ -5232,9 +5178,35 @@
             "affiliation": "University of Florida"
           }
         ]
+      },
+      {
+        "title": "Putting the Pieces Together: a Gamified Redistricting Method",
+        "names": [
+          {
+            "name": "Guy Ras",
+            "affiliation": "California State University, Sacramento"
+          }
+        ]
       }
     ],
-    "discussants": [],
+    "discussants": [
+      {
+        "name": "Eveline Dowling",
+        "affiliation": "Expand Democracy"
+      },
+      {
+        "name": "Will Horne",
+        "affiliation": "Clemson University"
+      },
+      {
+        "name": "Brian Amos",
+        "affiliation": "Wichita State University"
+      },
+      {
+        "name": "Guy Ras",
+        "affiliation": "California State University, Sacramento"
+      }
+    ],
     "description": "This panel considers how institutional design affects who is represented and who runs. Papers simulate proportional representation, estimate ranked choice voting's effects on women and candidates of color, measure the impact of prisoner reallocation, propose an impartial redistricting method, and test an intervention to close the gender gap in political ambition."
   },
   {
@@ -5245,7 +5217,12 @@
     "location": "Horizons West",
     "title": "Technology and Political Participation",
     "topic": "Information, Technology & Politics/Information Technology and Politics",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Hanna Sistek",
+        "affiliation": "Harvard University"
+      }
+    ],
     "participants": [
       {
         "title": "Engagement Farming Elites: Algorithmic Incentives and the Rhetoric of Outgroup Targeting in Congressional Communication",
@@ -5353,12 +5330,7 @@
         ]
       }
     ],
-    "discussants": [
-      {
-        "name": "Kerry Chavez",
-        "affiliation": "Institute for Future Conflict"
-      }
-    ]
+    "discussants": []
   },
   {
     "day": "Thursday",
@@ -5463,20 +5435,11 @@
     "topic": "International Organizations, Foreign Policy, and IR Theory",
     "chair": [
       {
-        "name": "Tyson Chatagnier",
-        "affiliation": "University of Houston"
+        "name": "Kelsey Larsen",
+        "affiliation": "University of Central Florida"
       }
     ],
     "participants": [
-      {
-        "title": "Power with a Price: Institutional Authority and Sanctions Restraint",
-        "names": [
-          {
-            "name": "Tyson Chatagnier",
-            "affiliation": "University of Houston"
-          }
-        ]
-      },
       {
         "title": "Pressure, Punishment, or Performance? Sender Justifications and the Termination of Economic Sanctions",
         "names": [
@@ -5559,19 +5522,6 @@
         ]
       },
       {
-        "title": "The Management of Consumption: On Advertising as Economic Planning",
-        "names": [
-          {
-            "name": "Matt Shafer",
-            "affiliation": "Florida International University"
-          },
-          {
-            "name": "Alicia Steinmetz",
-            "affiliation": "Florida International University"
-          }
-        ]
-      },
-      {
         "title": "The Production of Subjectivity: Inadequate Ideas and Fetishism",
         "names": [
           {
@@ -5608,15 +5558,6 @@
         ]
       },
       {
-        "title": "Economic Exposure and Great-Power Reputation: Chinese Investment and the China–U.S. Trust Gap in Brazil",
-        "names": [
-          {
-            "name": "Yipeng Zhang",
-            "affiliation": "Yipeng Zhang"
-          }
-        ]
-      },
-      {
         "title": "Exploring the Effects of China’s Development Finance on Entering the IMF Programs",
         "names": [
           {
@@ -5635,19 +5576,6 @@
           {
             "name": "Donghyun Danny Choi",
             "affiliation": "Brown University"
-          }
-        ]
-      },
-      {
-        "title": "The Dynamics of Aid and Democracy",
-        "names": [
-          {
-            "name": "Marcela Ibanez",
-            "affiliation": "University of Zurich"
-          },
-          {
-            "name": "Alain Schläpfer",
-            "affiliation": "Stanford University"
           }
         ]
       }
@@ -5947,19 +5875,6 @@
         ]
       },
       {
-        "title": "Indigenous Rights At The Inter-American Court Of Human Rights",
-        "names": [
-          {
-            "name": "Rebecca Reid",
-            "affiliation": "University of Texas at El Paso"
-          },
-          {
-            "name": "Aylinne Morales",
-            "affiliation": "University of Texas at El Paso"
-          }
-        ]
-      },
-      {
         "title": "Lazy Justice? Examining Patterns of Borrowed Language in Supreme Court",
         "names": [
           {
@@ -6236,6 +6151,15 @@
             "affiliation": "American University"
           }
         ]
+      },
+      {
+        "title": "Insurgency under Great-Power Competition: Rethinking Civil War Onset",
+        "names": [
+          {
+            "name": "seungkyun jeong",
+            "affiliation": "Sogang University"
+          }
+        ]
       }
     ],
     "discussants": [
@@ -6329,12 +6253,7 @@
     "location": "Glades",
     "title": "When Do Messages Move Opinion?: Persuasion and Elite Cues",
     "topic": "Media and Political Communication",
-    "chair": [
-      {
-        "name": "Elizabeth Coggins",
-        "affiliation": "Associate Professor and Department Chair"
-      }
-    ],
+    "chair": [],
     "participants": [
       {
         "title": "Are storytelling strategies effective in generating empathy and support towards political actors during conflicts?",
@@ -6381,15 +6300,6 @@
           {
             "name": "Rachel Horvath",
             "affiliation": "Rutgers University"
-          }
-        ]
-      },
-      {
-        "title": "Media Ecology, Intergroup Contact, and Public Attitudes Toward Immigrants in South Korea: Evidence from the Korean General Social Survey (2003–2023)",
-        "names": [
-          {
-            "name": "Li Ning",
-            "affiliation": "University of Houston"
           }
         ]
       }
@@ -6471,7 +6381,12 @@
     "location": "Horizons West",
     "title": "Artificial Intelligence: Lessons from the Local Level",
     "topic": "Information, Technology & Politics/Information Technology and Politics",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Ken Rogerson",
+        "affiliation": "Duke University"
+      }
+    ],
     "participants": [
       {
         "title": "A Flock of Cameras: Examining the County-Level Attributes of Counties with Automatic License Plate Reader (ALPR) Camera Systems",
@@ -6497,7 +6412,7 @@
             "affiliation": "Old Dominion University"
           },
           {
-            "name": "C.Bruce Anderson",
+            "name": "R. Bruce Anderson",
             "affiliation": "Florida Southern College"
           }
         ]
@@ -6596,15 +6511,6 @@
           {
             "name": "Andrés Gannon",
             "affiliation": "Vanderbilt University"
-          }
-        ]
-      },
-      {
-        "title": "Sequential Rationality and Cumulative Vulnerability: A Dynamic Bargaining Analysis of the Chanyuan Covenant",
-        "names": [
-          {
-            "name": "Raphaela Xingyue He",
-            "affiliation": "University of Mannheim"
           }
         ]
       },
@@ -6720,12 +6626,12 @@
     "topic": "Comparative Political Behavior and Electoral Systems",
     "chair": [
       {
-        "name": "Harley Roe",
-        "affiliation": "Southern Utah University"
-      },
-      {
         "name": "Eyal Lewin",
         "affiliation": "Ariel University"
+      },
+      {
+        "name": "James Carroll Stewart III",
+        "affiliation": "Goucher College"
       }
     ],
     "participants": [
@@ -6734,6 +6640,10 @@
         "names": [
           {
             "name": "Francois Kabre",
+            "affiliation": "Auburn University"
+          },
+          {
+            "name": "Daniel Nii Laate",
             "affiliation": "Auburn University"
           }
         ]
@@ -7282,15 +7192,6 @@
             "affiliation": "Brigham Young University"
           }
         ]
-      },
-      {
-        "title": "The Ten Commandments and The Legacy of June 27, 2005 at the United States Supreme Court",
-        "names": [
-          {
-            "name": "Colin Glennon",
-            "affiliation": "East Tennessee State University"
-          }
-        ]
       }
     ],
     "discussants": []
@@ -7638,8 +7539,8 @@
     "topic": "Media and Political Communication",
     "chair": [
       {
-        "name": "Jacob Ausubel",
-        "affiliation": "George Washington University"
+        "name": "Shreyas Meher",
+        "affiliation": "Erasmus University Rotterdam"
       }
     ],
     "participants": [
@@ -7769,7 +7670,12 @@
     "location": "Horizons West",
     "title": "Artificial Intelligence and Political Communication",
     "topic": "Information, Technology & Politics/Information Technology and Politics",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Kevin M Wagner",
+        "affiliation": "Florida Atlantic University"
+      }
+    ],
     "participants": [
       {
         "title": "Adding Allies or Removing Opponents? The Dynamic Politics of Visible Opinion Control",
@@ -7878,12 +7784,7 @@
         ]
       }
     ],
-    "discussants": [
-      {
-        "name": "David Hendry",
-        "affiliation": "Hong Kong University of Science and Technology"
-      }
-    ]
+    "discussants": []
   },
   {
     "day": "Thursday",
@@ -7914,6 +7815,10 @@
           {
             "name": "Elsa Mendez",
             "affiliation": "Salve Regina University"
+          },
+          {
+            "name": "Ryan Welch",
+            "affiliation": "University of Florida"
           }
         ]
       },
@@ -7986,15 +7891,6 @@
     ],
     "participants": [
       {
-        "title": "Bureaucratic Representation and Dynamic Political Environments",
-        "names": [
-          {
-            "name": "Brandy Kennedy",
-            "affiliation": "Georgia College and State University"
-          }
-        ]
-      },
-      {
         "title": "Connections and Attractions: Social Ties and Scenic Spots in China",
         "names": [
           {
@@ -8004,11 +7900,11 @@
         ]
       },
       {
-        "title": "The Purge Threshold: Loyalty, Competence, and the Conditions of Administrative Removal in Authoritarian Regimes",
+        "title": "Bureaucratic Representation and Dynamic Political Environments",
         "names": [
           {
-            "name": "Sophia Wehle",
-            "affiliation": "The University of Oklahoma"
+            "name": "Brandy Kennedy",
+            "affiliation": "Georgia College and State University"
           }
         ]
       }
@@ -8095,15 +7991,6 @@
           {
             "name": "Laura Comini",
             "affiliation": "University of Michigan"
-          }
-        ]
-      },
-      {
-        "title": "Charting Variations in MNCs’ Exposure to Political Risk",
-        "names": [
-          {
-            "name": "Colin Barry",
-            "affiliation": "University of Oklahoma"
           }
         ]
       },
@@ -8487,24 +8374,16 @@
     "day": "Friday",
     "date": "2027-01-15",
     "start_time": "08:00",
-    "end_time": "18:00",
-    "location": "Spotted Curlew",
-    "title": "Student Lounge - Friday",
-    "topic": "Meetings",
-    "chair": [],
-    "participants": [],
-    "discussants": [],
-    "description": "A lounge available for all students (both graduate and undergraduate) to take a break and enjoy light refreshments."
-  },
-  {
-    "day": "Friday",
-    "date": "2027-01-15",
-    "start_time": "08:00",
     "end_time": "09:20",
     "location": "Banyan",
     "title": "Experiments and Causal Inference",
     "topic": "Public Opinion",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Kelsey Shoub",
+        "affiliation": "University of Massachusetts, Amherst"
+      }
+    ],
     "participants": [
       {
         "title": "Equal Before the Measure: Shared Measurement and Perceived Fairness in an Unequal Order",
@@ -8546,23 +8425,6 @@
         ]
       },
       {
-        "title": "Taxing flows vs. taxing stocks: self-interest, ideology, and salience in shaping tax preferences",
-        "names": [
-          {
-            "name": "Joao Cancela",
-            "affiliation": "Nova University Lisbon"
-          },
-          {
-            "name": "Jose Santana-Pereira",
-            "affiliation": "ISCTE Lisbon"
-          },
-          {
-            "name": "Mariana Esteves",
-            "affiliation": "Nova University Lisbon"
-          }
-        ]
-      },
-      {
         "title": "Uncovering Heterogeneity in Cross-Partisan Cynicism",
         "names": [
           {
@@ -8572,19 +8434,6 @@
           {
             "name": "Janel Jett",
             "affiliation": "University of Oregon"
-          }
-        ]
-      },
-      {
-        "title": "AI-Style Political Information and Citizens’ Political Learning: Evidence from a Survey Experiment in France",
-        "names": [
-          {
-            "name": "Marta Gallina",
-            "affiliation": "Catholic University of Lille"
-          },
-          {
-            "name": "Stefano Camatarri",
-            "affiliation": "Catholic University of Louvain"
           }
         ]
       }
@@ -8850,15 +8699,6 @@
           {
             "name": "Jorge Mangonnet",
             "affiliation": "Vanderbilt University"
-          }
-        ]
-      },
-      {
-        "title": "Regime Type, State Repression, and Garment Worker Protest in Bangladesh, India, and Pakistan",
-        "names": [
-          {
-            "name": "ISMAIL HOSSAIN",
-            "affiliation": "University of Texas at Dallas"
           }
         ]
       },
@@ -9157,15 +8997,6 @@
         ]
       },
       {
-        "title": "Conflict Legacies as Barriers to Advancing Women's Status",
-        "names": [
-          {
-            "name": "Taylor Vincent",
-            "affiliation": "Cornell University"
-          }
-        ]
-      },
-      {
         "title": "Still Silenced after War: Domestic Violence in the Bangsamoro",
         "names": [
           {
@@ -9180,6 +9011,15 @@
           {
             "name": "Pnina Shuker",
             "affiliation": "Hebrew University of Jerusalem"
+          }
+        ]
+      },
+      {
+        "title": "Conflict Legacies as Barriers to Advancing Women's Status",
+        "names": [
+          {
+            "name": "Taylor Vincent",
+            "affiliation": "Cornell University"
           }
         ]
       }
@@ -9335,15 +9175,6 @@
         ]
       },
       {
-        "title": "Restrictionist Consolidation: The Republican Party and the Politics of Immigration Policy, 1965-2016",
-        "names": [
-          {
-            "name": "Jack McGovern",
-            "affiliation": "Northwestern University"
-          }
-        ]
-      },
-      {
         "title": "The Influence of HBCU Students on U.S. Politics and African American Social Advancement",
         "names": [
           {
@@ -9440,7 +9271,12 @@
     "location": "Sabal",
     "title": "Money, Parties, and Organized Interests",
     "topic": "Campaigns & Elections/Campaigns and Elections",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Paul Manson",
+        "affiliation": "Portland State University"
+      }
+    ],
     "participants": [
       {
         "title": "Breaching the Firewall: Political Consultants and Information Transmission in Campaigns",
@@ -9492,7 +9328,24 @@
         ]
       }
     ],
-    "discussants": [],
+    "discussants": [
+      {
+        "name": "Gabriel Foy-Sutherland",
+        "affiliation": "Hamilton College"
+      },
+      {
+        "name": "SONGSAN NOH",
+        "affiliation": "University of North Texas"
+      },
+      {
+        "name": "Hailey King",
+        "affiliation": "Dartmouth College"
+      },
+      {
+        "name": "Ethan Shumate",
+        "affiliation": "University of Missouri - Columbia"
+      }
+    ],
     "description": "This panel follows how campaign resources are raised, allocated, and used. The papers study consultants who pass information between campaigns and outside groups, NRA endorsement and spending decisions, war chests as a way to deter challengers, when party committees invest in races, and who declines to donate in South Korea."
   },
   {
@@ -9874,12 +9727,30 @@
   {
     "day": "Friday",
     "date": "2027-01-15",
+    "start_time": "09:00",
+    "end_time": "17:00",
+    "location": "Spotted Curlew",
+    "title": "Student Lounge - Friday",
+    "topic": "Meetings",
+    "chair": [],
+    "participants": [],
+    "discussants": [],
+    "description": "A lounge available for all students (both graduate and undergraduate) to take a break and enjoy light refreshments."
+  },
+  {
+    "day": "Friday",
+    "date": "2027-01-15",
     "start_time": "09:30",
     "end_time": "10:50",
     "location": "Banyan",
     "title": "Hot Button Topics and Culture Wars",
     "topic": "Public Opinion",
-    "chair": [],
+    "chair": [
+      {
+        "name": "James C. Garand",
+        "affiliation": "Louisiana State University"
+      }
+    ],
     "participants": [
       {
         "title": "Attitudes about Higher Education in the United States",
@@ -10031,12 +9902,7 @@
         ]
       }
     ],
-    "discussants": [
-      {
-        "name": "Daniel Cervantes",
-        "affiliation": "University of California, Santa Barbara"
-      }
-    ]
+    "discussants": []
   },
   {
     "day": "Friday",
@@ -10106,12 +9972,7 @@
         ]
       }
     ],
-    "discussants": [
-      {
-        "name": "Noah Blakemore Briggs",
-        "affiliation": "University of Illinois at Chicago"
-      }
-    ]
+    "discussants": []
   },
   {
     "day": "Friday",
@@ -10196,15 +10057,6 @@
           {
             "name": "Eugene Goma Igho",
             "affiliation": "Georgia State University"
-          }
-        ]
-      },
-      {
-        "title": "**Democracy Without Accountability? Elite Impunity and Public Satisfaction with Democracy",
-        "names": [
-          {
-            "name": "Dominic Tuffour",
-            "affiliation": "Florida International University"
           }
         ]
       },
@@ -10364,15 +10216,6 @@
         ]
       },
       {
-        "title": "Bridging the Digital Divide for All? A Policy Evaluation of Digital Learning Grants",
-        "names": [
-          {
-            "name": "Siyu Lyu",
-            "affiliation": "University of Pittsburgh"
-          }
-        ]
-      },
-      {
         "title": "Measuring the True Population of U.S. Mosques",
         "names": [
           {
@@ -10434,7 +10277,12 @@
     "location": "Horizons East",
     "title": "Food, Health, and MAHA",
     "topic": "Public Opinion",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Alee Lockman",
+        "affiliation": "Texas A&M University"
+      }
+    ],
     "participants": [
       {
         "title": "Beyond Distrust: MAHA, Alternative Health Authority, and the Structure of Contested Health Belief",
@@ -10464,15 +10312,6 @@
           {
             "name": "Amy I Sentementes",
             "affiliation": "Queens University of Charlotte"
-          }
-        ]
-      },
-      {
-        "title": "Health Insurance, Partisanship, and Public Preferences for Government Assistance with Healthcare Costs",
-        "names": [
-          {
-            "name": "Robert Carl Coghlan III",
-            "affiliation": "UTHealth Cizik School of Nursing"
           }
         ]
       },
@@ -10796,27 +10635,6 @@
             "affiliation": "Temple University"
           }
         ]
-      },
-      {
-        "title": "How Survey Experiments Mask Elite-Public Gaps",
-        "names": [
-          {
-            "name": "Erik Chi",
-            "affiliation": "Texas A&M University"
-          },
-          {
-            "name": "Nathan McCoslin",
-            "affiliation": "Texas A&M University"
-          },
-          {
-            "name": "Sam Sharman",
-            "affiliation": "International University of Japan"
-          },
-          {
-            "name": "Sangbin Choi",
-            "affiliation": "Texas A&M University"
-          }
-        ]
       }
     ],
     "discussants": []
@@ -10859,7 +10677,12 @@
     "location": "Sabal",
     "title": "Election Administration and the Costs of Voting",
     "topic": "Campaigns & Elections/Campaigns and Elections",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Joseph Anthony",
+        "affiliation": "SUNY Cortland"
+      }
+    ],
     "participants": [
       {
         "title": "State Voting Restrictiveness and Electoral Participation: Evidence from the Cost of Voting Index, 1996– 2024",
@@ -10911,7 +10734,28 @@
         ]
       }
     ],
-    "discussants": [],
+    "discussants": [
+      {
+        "name": "Michael J. Pomante II",
+        "affiliation": "States United Democracy Center"
+      },
+      {
+        "name": "Andrew White",
+        "affiliation": "Fellow at the Center for Tech and Civic Life"
+      },
+      {
+        "name": "Grace Marie Killian",
+        "affiliation": "University of North Carolina at Chapel Hill"
+      },
+      {
+        "name": "Eric Loepp",
+        "affiliation": "UW-Whitewater"
+      },
+      {
+        "name": "Zach Mohr",
+        "affiliation": "University of Kansas"
+      }
+    ],
     "description": "This panel asks how laws, budgets, and ballot design shape participation and the voter experience. Papers examine state voting restrictiveness and turnout, how local election spending affects wait times and administrative performance, the cost of running high-quality elections, and who uses the straight-ticket option."
   },
   {
@@ -11060,7 +10904,12 @@
     "location": "Snowy Egret",
     "title": "Gender, Democracy, and Political Inclusion Across Contexts",
     "topic": "Women, Gender, and Politics",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Anna Verma",
+        "affiliation": "University of Florida"
+      }
+    ],
     "participants": [
       {
         "title": "Beyond representation : The Transformative impact of Gender inclusivity in Politics.",
@@ -11151,8 +11000,16 @@
         "title": "Confidence in Elections: Examining Racial Differences Using Valid Data",
         "names": [
           {
+            "name": "Karida Giddings",
+            "affiliation": "UNC Charlotte"
+          },
+          {
             "name": "Martha Ellen Kropf",
             "affiliation": "University of North Carolina at Charlotte"
+          },
+          {
+            "name": "Regina Branton",
+            "affiliation": "University of North Carolina Charlotte"
           }
         ]
       },
@@ -11202,6 +11059,18 @@
     "end_time": "12:30",
     "location": "The Pavilion",
     "title": "SPSA Annual Business Meeting and Awards Presentation",
+    "topic": "Meetings",
+    "chair": [],
+    "participants": [],
+    "discussants": []
+  },
+  {
+    "day": "Friday",
+    "date": "2027-01-15",
+    "start_time": "12:30",
+    "end_time": "13:30",
+    "location": "The Pavilion",
+    "title": "Awards Reception",
     "topic": "Meetings",
     "chair": [],
     "participants": [],
@@ -11279,7 +11148,7 @@
     "topic": "Political Participation and Civic Engagement",
     "chair": [
       {
-        "name": "Abraham Goldbert",
+        "name": "Abraham Goldberg",
         "affiliation": "JMU"
       }
     ],
@@ -11357,7 +11226,7 @@
     ],
     "discussants": [
       {
-        "name": "Abraham Goldbert",
+        "name": "Abraham Goldberg",
         "affiliation": "JMU"
       }
     ],
@@ -11685,7 +11554,12 @@
     "location": "Horizons East",
     "title": "Affective Polarization",
     "topic": "Public Opinion",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Ryan E Carlin",
+        "affiliation": "Georgia State University"
+      }
+    ],
     "participants": [
       {
         "title": "Affective Polarization and Executive Approval",
@@ -11723,24 +11597,6 @@
           {
             "name": "Derek Epp",
             "affiliation": "University of Texas at Austin"
-          }
-        ]
-      },
-      {
-        "title": "Same Technology, Different Divides: How IVF Use Cases Reveal Distinct Dimensions of Polarization",
-        "names": [
-          {
-            "name": "Alee Lockman",
-            "affiliation": "Texas A&M University"
-          }
-        ]
-      },
-      {
-        "title": "The Gloom and Doom of defeat: do partisans perceive more political division after an electoral loss?",
-        "names": [
-          {
-            "name": "Adrien Halliez",
-            "affiliation": "Drake University"
           }
         ]
       },
@@ -11890,8 +11746,8 @@
     ],
     "discussants": [
       {
-        "name": "Young Joon Oh",
-        "affiliation": "New College of Florida"
+        "name": "Selin Guner",
+        "affiliation": "st edwards university"
       }
     ]
   },
@@ -12270,15 +12126,6 @@
             "affiliation": "North Carolina Agricultural and Technical State University"
           }
         ]
-      },
-      {
-        "title": "Women of Color Identity Formation and Political Engagement Among Latinas",
-        "names": [
-          {
-            "name": "Melissa Watanabe Mata",
-            "affiliation": "University of Southern California"
-          }
-        ]
       }
     ],
     "discussants": [
@@ -12367,24 +12214,17 @@
   {
     "day": "Friday",
     "date": "2027-01-15",
-    "start_time": "12:30",
-    "end_time": "13:30",
-    "location": "The Pavilion",
-    "title": "Awards Reception",
-    "topic": "Meetings",
-    "chair": [],
-    "participants": [],
-    "discussants": []
-  },
-  {
-    "day": "Friday",
-    "date": "2027-01-15",
     "start_time": "14:00",
     "end_time": "15:20",
     "location": "Banyan",
     "title": "Partisan Polarization and Partisan Sorting",
     "topic": "Public Opinion",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Sean Richey",
+        "affiliation": "Georgia State University"
+      }
+    ],
     "participants": [
       {
         "title": "Have Americans Polarized, or Just Sorted? Using Prediction Models to Revisit an Old Debate",
@@ -12593,8 +12433,8 @@
     ],
     "discussants": [
       {
-        "name": "Lisa Samuel",
-        "affiliation": "Florida International University"
+        "name": "Roosevelt Dontae Lawrence",
+        "affiliation": "Student"
       }
     ],
     "description": "How do political communities maintain order, legitimacy, and stability amid internal and external pressures? This panel examines how power is exercised, challenged, and sustained across diverse political contexts. Drawing on cases from Latin America, the Middle East, and the broader international system, the papers explore the consequences of foreign intervention, democratic backsliding, diplomatic mediation, state capacity, and the social foundations of cooperation and conflict. Together, these studies highlight the complex relationship among institutions, political culture, and collective behavior, showing that governance is shaped not only by formal structures but also by the beliefs and relationships that underpin political life. Collectively, the panel offers insight into the challenges facing contemporary states and the conditions that enable political resilience, change, and legitimacy."
@@ -12731,15 +12571,6 @@
             "affiliation": "University of Texas at Dallas"
           }
         ]
-      },
-      {
-        "title": "The Intellectual Crisis of Public Policymaking Theory: The Persistent Underestimation of the Upper- class/Corporate Bias",
-        "names": [
-          {
-            "name": "Carter Andrew Wilson",
-            "affiliation": "Northern Michigan University"
-          }
-        ]
       }
     ],
     "discussants": []
@@ -12752,36 +12583,19 @@
     "location": "Glades",
     "title": "Social Norms, Representation, and Inclusion",
     "topic": "Comparative Politics of Developing Areas",
-    "chair": [],
-    "participants": [
+    "chair": [
       {
-        "title": "How Is Power Shared Below the Cabinet? Ethnic and Gender Representation in the Nigerian Federal Civil Service",
-        "names": [
-          {
-            "name": "Ada Johnson-Kanu",
-            "affiliation": "University of Kentucky"
-          },
-          {
-            "name": "Sullivan Edeani",
-            "affiliation": "University of Kentucky"
-          }
-        ]
-      },
+        "name": "Samuel Adam Wilkins",
+        "affiliation": "Appalachian State University"
+      }
+    ],
+    "participants": [
       {
         "title": "Inherited Suspicion: Bureaucracy, Spatial Stigma, and Civic Exclusion in Postcolonial South Asia",
         "names": [
           {
             "name": "Arifur Rahaman",
             "affiliation": "The University of Alabama"
-          }
-        ]
-      },
-      {
-        "title": "Maybe in my backyard: Does self-selection into intergroup contact programs improve cooperation outcomes?",
-        "names": [
-          {
-            "name": "Rebecca Wai",
-            "affiliation": "University of Notre Dame"
           }
         ]
       },
@@ -12822,7 +12636,12 @@
     "location": "Horizons East",
     "title": "Issues in Contemporary American Politics",
     "topic": "Public Opinion",
-    "chair": [],
+    "chair": [
+      {
+        "name": "M.V. (Trey) Hood",
+        "affiliation": "University of Georgia"
+      }
+    ],
     "participants": [
       {
         "title": "Can Issues Beget Issues? Evidence from U.S. Panel Data",
@@ -13010,8 +12829,8 @@
     ],
     "discussants": [
       {
-        "name": "Jong-Hwan Lee",
-        "affiliation": "University of Nebraska-Lincoln"
+        "name": "Ajay Verghese",
+        "affiliation": "Middlebury College"
       }
     ]
   },
@@ -13815,6 +13634,18 @@
           {
             "name": "Emmitt Riley",
             "affiliation": "University of the South"
+          },
+          {
+            "name": "Kaia Kirk",
+            "affiliation": "Vanderbilt University"
+          },
+          {
+            "name": "Clarissa Peterson",
+            "affiliation": "University of the South"
+          },
+          {
+            "name": "Christopher Saint Jean",
+            "affiliation": "University of the South"
           }
         ]
       },
@@ -13871,7 +13702,7 @@
     "start_time": "15:30",
     "end_time": "16:50",
     "location": "Grand Palm Colonnade - Poster Session",
-    "title": "Poster Session #1: Conflict and Security",
+    "title": "Poster Session #1: Identity and Conflict",
     "topic": "Poster Session",
     "chair": [
       {
@@ -13908,11 +13739,11 @@
         ]
       },
       {
-        "title": "The Harm Handicap: Moral Tradeoffs in Public Opinion on Domestic and Foreign Policy",
+        "title": "Hiers' Property: Unseen Crisis in American Land Ownership",
         "names": [
           {
-            "name": "Amman Jawed Dhanani",
-            "affiliation": "Rice University"
+            "name": "Peter Smith",
+            "affiliation": "North Carolina A&T"
           }
         ]
       }
@@ -13927,7 +13758,12 @@
     "location": "Horizons East",
     "title": "Representation",
     "topic": "Public Opinion",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Katherine Annemarie Keil",
+        "affiliation": "Columbia University"
+      }
+    ],
     "participants": [
       {
         "title": "Can Policy Mood Travel? Aggregate Preferences and Partisan Representation in Taiwan",
@@ -14044,10 +13880,6 @@
       {
         "name": "Natalie Chwalisz",
         "affiliation": "Dickinson College"
-      },
-      {
-        "name": "Andrea Pena-Vasquez",
-        "affiliation": "University of Pittsburgh"
       }
     ],
     "description": "This is a paper discussing borders, displacement, and the limits of openness."
@@ -14060,12 +13892,7 @@
     "location": "Jasmine",
     "title": "Bargaining, Spoilers, and Civil War Termination",
     "topic": "International Conflict and Security",
-    "chair": [
-      {
-        "name": "Hongbi Choi",
-        "affiliation": "Texas A&M University"
-      }
-    ],
+    "chair": [],
     "participants": [
       {
         "title": "Between War and Peace: The Strategic Logic of Violence during Negotiations",
@@ -14114,8 +13941,8 @@
     ],
     "discussants": [
       {
-        "name": "Yasin Bozkus",
-        "affiliation": "American University"
+        "name": "Mostafa El Sharkawy",
+        "affiliation": "University of Michigan"
       }
     ]
   },
@@ -14223,15 +14050,6 @@
             "affiliation": "Ohio University"
           }
         ]
-      },
-      {
-        "title": "Incentivizing Anonymous Online Surveys while Maintaining Anonymity",
-        "names": [
-          {
-            "name": "Mohamed Sabry Amer",
-            "affiliation": "Washington University in St Louis"
-          }
-        ]
       }
     ],
     "discussants": []
@@ -14253,16 +14071,16 @@
     "participants": [],
     "discussants": [
       {
-        "name": "Charles Finocchiaro",
-        "affiliation": "University of Oklahoma"
-      },
-      {
         "name": "Mark Hurwitz",
         "affiliation": "SPSA"
       },
       {
         "name": "Nathan Monroe",
         "affiliation": "University of California, Merced"
+      },
+      {
+        "name": "Andrew Ballard",
+        "affiliation": "Florida State University"
       }
     ],
     "description": "This roundtable honors David W. Rohde’s extraordinary influence on the study of Congress and the broader political science profession. Participants will reflect on how his scholarship reshaped our understanding of parties, leadership, and legislative organization; his role in building institutions and scholarly communities; and his remarkable legacy as a mentor. The discussion will consider both the enduring importance of his ideas and the generations of scholars whose work and careers he helped shape."
@@ -14344,7 +14162,12 @@
     "location": "Sawgrass",
     "title": "Artificial Intelligence and Public Opinion",
     "topic": "Information, Technology & Politics/Information Technology and Politics",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Ken Rogerson",
+        "affiliation": "Duke University"
+      }
+    ],
     "participants": [
       {
         "title": "Does AI Credibility Survive Transparency? An Experiment on Capture Disclosure and Fact-Check Trust",
@@ -14709,7 +14532,7 @@
     ],
     "participants": [
       {
-        "title": "Erasure by Statute: Law, Land and the Struggle of Coastal African American Communities",
+        "title": "The Politics of Land: Legal Consciousness and Social Agency along the Georgia Coast",
         "names": [
           {
             "name": "Thomas L. James",
@@ -15007,17 +14830,13 @@
     "location": "Horizons East",
     "title": "Measurement and Methods",
     "topic": "Public Opinion",
-    "chair": [],
-    "participants": [
+    "chair": [
       {
-        "title": "Artifactual Polarization in Questionnaires: Are mentions of prominent polarizing figures inflating polarization?",
-        "names": [
-          {
-            "name": "Adrien Halliez",
-            "affiliation": "Drake University"
-          }
-        ]
-      },
+        "name": "Matt Graham",
+        "affiliation": "Temple University"
+      }
+    ],
+    "participants": [
       {
         "title": "The Effects of No Effect: Public Attitudes Toward Null Findings in Social Science",
         "names": [
@@ -15123,16 +14942,21 @@
             "affiliation": "Dickinson College"
           }
         ]
+      },
+      {
+        "title": "Maybe in my backyard: Does self-selection into intergroup contact programs improve cooperation outcomes?",
+        "names": [
+          {
+            "name": "Rebecca Wai",
+            "affiliation": "University of Notre Dame"
+          }
+        ]
       }
     ],
     "discussants": [
       {
         "name": "Miranda Simon",
         "affiliation": "University of Oxford"
-      },
-      {
-        "name": "Morteza Shams",
-        "affiliation": "Toronto Metropolitan University"
       }
     ],
     "description": "This is a panel discussing climate, gender, and the unequal capacity to move."
@@ -15147,8 +14971,8 @@
     "topic": "International Conflict and Security",
     "chair": [
       {
-        "name": "Heng-Te Liao",
-        "affiliation": "National Chengchi University"
+        "name": "David Carter",
+        "affiliation": "Washington University in St. Louis"
       }
     ],
     "participants": [
@@ -15184,19 +15008,6 @@
           {
             "name": "Furkan Yavuz Benliogullari",
             "affiliation": "UC San Diego"
-          }
-        ]
-      },
-      {
-        "title": "Why Do Some Dyads Never Experience a Militarized Interstate Dispute? A Comparison of the Territorial Peace and Democratic Peace",
-        "names": [
-          {
-            "name": "Andrew Owsiak",
-            "affiliation": "University of Georgia"
-          },
-          {
-            "name": "John A Vasquez",
-            "affiliation": "University of Illinois at Urbana-Champaign"
           }
         ]
       },
@@ -15360,6 +15171,10 @@
       {
         "name": "Briana Garcia",
         "affiliation": "University of Michigan"
+      },
+      {
+        "name": "JeongKyu Suh",
+        "affiliation": "University of Houston"
       }
     ]
   },
@@ -15379,15 +15194,6 @@
     ],
     "participants": [
       {
-        "title": "“A Living Constitution: Thomas Jefferson on the Mechanisms of the Heart”",
-        "names": [
-          {
-            "name": "Kenlea Rayne Barnes",
-            "affiliation": "Miami University"
-          }
-        ]
-      },
-      {
         "title": "Checking Judicial Supremacy",
         "names": [
           {
@@ -15402,15 +15208,6 @@
           {
             "name": "Roger P Abshire",
             "affiliation": "Texas State University"
-          }
-        ]
-      },
-      {
-        "title": "The Erosion of the U.S. Senate's Treaty Power",
-        "names": [
-          {
-            "name": "Sarah Mallams",
-            "affiliation": "University of Houston"
           }
         ]
       },
@@ -15507,7 +15304,12 @@
     "location": "Sawgrass",
     "title": "Artificial Intelligence, Rights, and Governance",
     "topic": "Information, Technology & Politics/Information Technology and Politics",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Spencer Goidel",
+        "affiliation": "Auburn University"
+      }
+    ],
     "participants": [
       {
         "title": "“Give me Liberty or Give me Artificial Intelligence: How Countries Balance the Civil Liberties and AI Development Trade-Off.”",
@@ -15787,19 +15589,6 @@
     "day": "Saturday",
     "date": "2027-01-16",
     "start_time": "08:00",
-    "end_time": "16:00",
-    "location": "Spotted Curlew",
-    "title": "Student Lounge - Saturday",
-    "topic": "Meetings",
-    "chair": [],
-    "participants": [],
-    "discussants": [],
-    "description": "A lounge available for all students (both graduate and undergraduate) to take a break and enjoy light refreshments."
-  },
-  {
-    "day": "Saturday",
-    "date": "2027-01-16",
-    "start_time": "08:00",
     "end_time": "09:20",
     "location": "Banyan",
     "title": "Identity, Culture, and Social Status",
@@ -15821,15 +15610,6 @@
           {
             "name": "Prof Tanuja Singh",
             "affiliation": "Dr. B.R. Ambedkar University Delhi"
-          }
-        ]
-      },
-      {
-        "title": "Do New Migrants Settle Where the Old Ones Did? Evidence from the Chinese in Japan",
-        "names": [
-          {
-            "name": "Chenyang Sun",
-            "affiliation": "Free University of Berlin"
           }
         ]
       },
@@ -15906,15 +15686,6 @@
         ]
       },
       {
-        "title": "Selling Connectivity: Techno-Capitalist Logics in Starlink's Commercial Partnerships in Indonesia",
-        "names": [
-          {
-            "name": "Radix Renald Prasetyo",
-            "affiliation": "Universitas Indonesia"
-          }
-        ]
-      },
-      {
         "title": "Sustainable Development Financing in the Ghanaian Banking Sector: Policy and Institutional Challenges.",
         "names": [
           {
@@ -15982,19 +15753,6 @@
         ]
       },
       {
-        "title": "Does Social Media Have a Voice? A Relationship Between Traditional Gender Role Trends and Human Rights Legislation",
-        "names": [
-          {
-            "name": "Riley Giglio",
-            "affiliation": "Georgia Southern University"
-          },
-          {
-            "name": "Christopher M. Brown",
-            "affiliation": "Georgia Southern University"
-          }
-        ]
-      },
-      {
         "title": "When Does Political Correctness Go Too Far? Media, Audience Expectations, and Creative Freedom",
         "names": [
           {
@@ -16028,25 +15786,12 @@
             "affiliation": "Georgia Southern University"
           }
         ]
-      },
-      {
-        "title": "Connected or Divided? Has Social Media Improved Human Connection, or Made Society More Isolated?",
-        "names": [
-          {
-            "name": "Janae Johnson",
-            "affiliation": "Georgia Southern University"
-          },
-          {
-            "name": "Christopher M. Brown",
-            "affiliation": "Georgia Southern University"
-          }
-        ]
       }
     ],
     "discussants": [
       {
-        "name": "Lisa Samuel",
-        "affiliation": "Florida International University"
+        "name": "Roosevelt Dontae Lawrence",
+        "affiliation": "Student"
       }
     ],
     "description": "What forces shape how individuals understand themselves, relate to others, and participate in society? This panel investigates how beliefs, values, and identities form in a rapidly changing social and technological environment. The papers examine topics ranging from consent education and gender norms to social media, artificial intelligence, alternative religious communities, and debates over creative expression. Despite their diverse topics, each study explores how cultural narratives, socialization processes, and emerging technologies influence human behavior and social relationships. Together, the presentations demonstrate that ideas are not merely personal convictions but powerful forces that shape communities, institutions, and patterns of social change in the contemporary world."
@@ -16083,19 +15828,6 @@
             "affiliation": "University of Pittsburgh"
           }
         ]
-      },
-      {
-        "title": "Beyond Altruism? The United Arab Emirates' Humanitarian Aid in the Israel's-Hamas War",
-        "names": [
-          {
-            "name": "Doron Feldman",
-            "affiliation": "Clements Center for National Security, University of Texas at Austin"
-          },
-          {
-            "name": "Ruth Pines Feldman",
-            "affiliation": "Tel Aviv University"
-          }
-        ]
       }
     ],
     "discussants": [
@@ -16115,8 +15847,8 @@
     "topic": "Comparative Political Behavior and Electoral Systems",
     "chair": [
       {
-        "name": "Tuomas Kari",
-        "affiliation": "VATT Institute for Economic Research"
+        "name": "Taishi Muraoka",
+        "affiliation": "Academia Sinica"
       }
     ],
     "participants": [
@@ -16126,15 +15858,6 @@
           {
             "name": "Ahmad Qabazard",
             "affiliation": "KUWAIT UNIVERSITY"
-          }
-        ]
-      },
-      {
-        "title": "Democratic Attitudes among Party Members in South Korea",
-        "names": [
-          {
-            "name": "Youngho Cho",
-            "affiliation": "Sogang University"
           }
         ]
       },
@@ -16603,15 +16326,6 @@
         ]
       },
       {
-        "title": "The Role of Polarizing Elite Rhetoric",
-        "names": [
-          {
-            "name": "Elizabeth Coggins",
-            "affiliation": "Associate Professor and Department Chair"
-          }
-        ]
-      },
-      {
         "title": "Challenging the Commander in Chief: Opposition Rhetoric and Unilateral Uses of Force",
         "names": [
           {
@@ -16772,7 +16486,7 @@
         "title": "Repression-Induced Institutional Brain Drain: Selective Exit and Democratic Erosion",
         "names": [
           {
-            "name": "Xiaocun Qiu",
+            "name": "Tiffany Yau",
             "affiliation": "University of Oxford"
           },
           {
@@ -17166,6 +16880,19 @@
   {
     "day": "Saturday",
     "date": "2027-01-16",
+    "start_time": "09:00",
+    "end_time": "12:00",
+    "location": "Spotted Curlew",
+    "title": "Student Lounge - Saturday",
+    "topic": "Meetings",
+    "chair": [],
+    "participants": [],
+    "discussants": [],
+    "description": "A lounge available for all students (both graduate and undergraduate) to take a break and enjoy light refreshments."
+  },
+  {
+    "day": "Saturday",
+    "date": "2027-01-16",
     "start_time": "09:30",
     "end_time": "10:50",
     "location": "Banyan",
@@ -17202,15 +16929,6 @@
           {
             "name": "Theodore Gercken",
             "affiliation": "Hamilton College"
-          }
-        ]
-      },
-      {
-        "title": "Revisiting the \"Primary Bonus\" in U.S. Congressional Elections",
-        "names": [
-          {
-            "name": "David B Ebner",
-            "affiliation": "Arizona State University"
           }
         ]
       },
@@ -17268,7 +16986,7 @@
         ]
       },
       {
-        "title": "The Last Mile to the Ballot: When Does Accessibility Reform Produce Equal Access?",
+        "title": "The Last Mile to the Ballot: Disability, Age, and Voting Methods in U.S. Elections",
         "names": [
           {
             "name": "Dilek Aksu",
@@ -17493,20 +17211,11 @@
     "topic": "Comparative Political Behavior and Electoral Systems",
     "chair": [
       {
-        "name": "Yannick Dufresne",
-        "affiliation": "Université Laval"
+        "name": "WooJin Kang",
+        "affiliation": "Kyungpook National University"
       }
     ],
     "participants": [
-      {
-        "title": "Does Ethnicized Support Pay Off? Party Competition and Electoral Performance in Africa",
-        "names": [
-          {
-            "name": "Ahmed Hamza",
-            "affiliation": "University of North Texas"
-          }
-        ]
-      },
       {
         "title": "Protest, Proximity, and Party Strategy: Evidence from Minority Protests in Majoritarian India",
         "names": [
@@ -17566,7 +17275,12 @@
     "location": "Glades",
     "title": "Experiential Learning for Civic and Global Engagement",
     "topic": "Teaching Political Science",
-    "chair": [],
+    "chair": [
+      {
+        "name": "John Sutherlin",
+        "affiliation": "University of Louisiana Monroe"
+      }
+    ],
     "participants": [
       {
         "title": "Adapting Active Learning Role-Playing to the Online Classroom: The Threshold of Democracy",
@@ -17583,15 +17297,6 @@
           {
             "name": "Jamie Elliott",
             "affiliation": "Kennesaw State University"
-          }
-        ]
-      },
-      {
-        "title": "Extending the Boundaries of Justice: Assessing the Efficacy of a Course Dealing with Academic Freedom, Transnational Advocacy and Global Citizenship.",
-        "names": [
-          {
-            "name": "Mohsin Hashim",
-            "affiliation": "Muhlenberg College"
           }
         ]
       },
@@ -17718,19 +17423,6 @@
         ]
       },
       {
-        "title": "Immigration Policy and Regional Labour Market Disparities in Canada: A Systematic Review",
-        "names": [
-          {
-            "name": "Morteza Shams",
-            "affiliation": "Toronto Metropolitan University"
-          },
-          {
-            "name": "Marshia Akbar",
-            "affiliation": "Toronto Metropolitan University"
-          }
-        ]
-      },
-      {
         "title": "Succeeding Against the Odds: Career Pathways of First-Generation Immigrants in the U.S.",
         "names": [
           {
@@ -17815,19 +17507,6 @@
           {
             "name": "Joseph Warren",
             "affiliation": "University of Alaska Anchorage"
-          }
-        ]
-      },
-      {
-        "title": "Posing",
-        "names": [
-          {
-            "name": "Tak Huen Chau",
-            "affiliation": "LSE"
-          },
-          {
-            "name": "Ryan Hübert",
-            "affiliation": "LSE"
           }
         ]
       },
@@ -18384,8 +18063,8 @@
     "topic": "Human Rights",
     "chair": [
       {
-        "name": "Jamie Rowen",
-        "affiliation": "University of Massachusetts"
+        "name": "Monti Narayan Datta",
+        "affiliation": "University of Richmond"
       }
     ],
     "participants": [
@@ -18395,15 +18074,6 @@
           {
             "name": "Monti Narayan Datta",
             "affiliation": "University of Richmond"
-          }
-        ]
-      },
-      {
-        "title": "Framing Genocide",
-        "names": [
-          {
-            "name": "Jamie Rowen",
-            "affiliation": "University of Massachusetts"
           }
         ]
       },
@@ -18450,12 +18120,8 @@
     ],
     "discussants": [
       {
-        "name": "Jamie Rowen",
-        "affiliation": "University of Massachusetts"
-      },
-      {
-        "name": "Monti Narayan Datta",
-        "affiliation": "University of Richmond"
+        "name": "Ben Luongo",
+        "affiliation": "Union Commonwealth University"
       }
     ]
   },
@@ -18553,27 +18219,6 @@
             "affiliation": "Student"
           }
         ]
-      },
-      {
-        "title": "Who Watches the Watchers? Assessing the Ethics, Privacy, and Accountability in AI Surveillance",
-        "names": [
-          {
-            "name": "Ava Zoe Dumitrescu",
-            "affiliation": "University of Texas at Dallas"
-          },
-          {
-            "name": "Catalina Gutierrez",
-            "affiliation": "The University of Texas at Dallas"
-          },
-          {
-            "name": "Aafreen Makani",
-            "affiliation": "The University of Texas at Dallas"
-          },
-          {
-            "name": "Jennifer Wesson",
-            "affiliation": "UT Dallas"
-          }
-        ]
       }
     ],
     "discussants": [
@@ -18635,20 +18280,20 @@
         ]
       },
       {
-        "title": "Tactical Adjuncts to Fire Ants: A Strategic Foresight Analysis of Drone Futures in Warfare",
-        "names": [
-          {
-            "name": "Kerry Chavez",
-            "affiliation": "Institute for Future Conflict"
-          }
-        ]
-      },
-      {
         "title": "Weaponizing Vision: How Ukraine Uses Drone Imagery as Information Warfare",
         "names": [
           {
             "name": "OMER E OZKAN",
             "affiliation": "University of Cincinnati"
+          }
+        ]
+      },
+      {
+        "title": "Tactical Adjuncts to Fire Ants: A Strategic Foresight Analysis of Drone Futures in Warfare",
+        "names": [
+          {
+            "name": "Kerry Chavez",
+            "affiliation": "Institute for Future Conflict"
           }
         ]
       }
@@ -18670,8 +18315,8 @@
     "topic": "Teaching Political Science",
     "chair": [
       {
-        "name": "Austin Trantham",
-        "affiliation": "Saint Leo University"
+        "name": "Luisa Turbino Torres",
+        "affiliation": "Florida Atlantic University"
       }
     ],
     "participants": [
@@ -18723,18 +18368,14 @@
             "affiliation": "Appalachian State University"
           }
         ]
-      },
-      {
-        "title": "The Unexamined Case Is Not Worth Briefing: AI-Supported Socratic Tutoring in Undergraduate Constitutional Law",
-        "names": [
-          {
-            "name": "Chris Riley",
-            "affiliation": "Abilene Christian University"
-          }
-        ]
       }
     ],
-    "discussants": [],
+    "discussants": [
+      {
+        "name": "Austin Trantham",
+        "affiliation": "Saint Leo University"
+      }
+    ],
     "description": "This panel examines how artificial intelligence is reshaping political science education across multiple instructional settings, including asynchronous courses, campaign simulations, public affairs capstones, and constitutional law. Presenters assess AI-supported personas and tutoring, share faculty perspectives from around the world, and consider how instructors can use emerging technologies while preserving meaningful student engagement, judgment, and learning."
   },
   {
@@ -18967,7 +18608,7 @@
         "affiliation": "Harvard"
       }
     ],
-    "description": "This pannel discusses enforcement, rights, and migrant-supporting institutions."
+    "description": "This panel discusses enforcement, rights, and migrant-supporting institutions"
   },
   {
     "day": "Saturday",
@@ -19167,30 +18808,75 @@
     "start_time": "11:00",
     "end_time": "12:20",
     "location": "Sabal",
-    "title": "Author Meets Critics: Bradley Rebeiro's \"Until the Last Yoke Is Broken: The Constitutional Vision of Frederick Douglass\"",
-    "topic": "Political Theory",
+    "title": "Perceptions of Democratic Institutions and Backsliding",
+    "topic": "Comparative Political Institutions",
     "chair": [
       {
-        "name": "Vincent Phillip Munoz",
-        "affiliation": "University of Notre Dame"
+        "name": "David Dare Olusanjo",
+        "affiliation": "Florida International University"
       }
     ],
-    "participants": [],
+    "participants": [
+      {
+        "title": "Judicial Checks and Public Support for Democratic Backsliding",
+        "names": [
+          {
+            "name": "Martín Gandur",
+            "affiliation": "Texas Christian University"
+          }
+        ]
+      },
+      {
+        "title": "Tunisia in Democratic Purgatory: Popularism and the Internal Dynamics of Democratic Reversal",
+        "names": [
+          {
+            "name": "Christopher M. Brown",
+            "affiliation": "Georgia Southern University"
+          },
+          {
+            "name": "Jacek Lubecki",
+            "affiliation": "Georgia Southern University"
+          }
+        ]
+      },
+      {
+        "title": "Mass attitudes toward Horizontal Accountability and Courts in democracies under strain.",
+        "names": [
+          {
+            "name": "Jose Jans Carretero",
+            "affiliation": "University of Illinois at Chicago"
+          }
+        ]
+      },
+      {
+        "title": "Who Thinks Legislators Are Corrupt? Explaining Public Perceptions of Corruption in Nigeria's National Assembly",
+        "names": [
+          {
+            "name": "David Dare Olusanjo",
+            "affiliation": "Florida International University"
+          }
+        ]
+      },
+      {
+        "title": "Liberated Minds? How Chinese International Students Interpret Democracy and Autocracy",
+        "names": [
+          {
+            "name": "Diana Fu",
+            "affiliation": "Cornell University"
+          },
+          {
+            "name": "Jessica Teets",
+            "affiliation": "Middlebury College"
+          }
+        ]
+      }
+    ],
     "discussants": [
       {
-        "name": "Bradley Rebeiro",
-        "affiliation": "Brigham Young University"
-      },
-      {
-        "name": "Melvin Rogers",
-        "affiliation": "Brown University"
-      },
-      {
-        "name": "Keidrick Roy",
-        "affiliation": "Dartmouth University"
+        "name": "Bryan Daves",
+        "affiliation": "Ameircan University"
       }
-    ],
-    "description": "Author meets critics panel Bradley Rebeiro's Until the Last Yoke Is Broken: The Constitutional Vision of Frederick Douglass In his celebrated address “What to the Slave is the Fourth of July?” Frederick Douglass denounced America’s hypocritical celebration of freedom. But he did not blame the nation’s founding document for enabling the evil of slavery. Rather, he proclaimed that “interpreted as it ought to be interpreted, the Constitution is a Glorious Liberty Document.” In the Fall of 2026, Harvard University Press will publish an important new book on Douglass’s political and constitutional thought, Until the Last Yoke Is Broken: The Constitutional Vision of Frederick Douglass, by Bradley Reberio. Our panel will place Professor Bradley in conversation with two of the nation’s most thoughtful African American political thought scholars, Melvin Rogers (Brown) and Keidrick Roy (Dartmouth). We will also hope to add a third panelist if our panel is accepted."
+    ]
   },
   {
     "day": "Saturday",
@@ -19400,82 +19086,6 @@
   {
     "day": "Saturday",
     "date": "2027-01-16",
-    "start_time": "11:00",
-    "end_time": "12:20",
-    "location": "Tarpon Key",
-    "title": "Perceptions of Democratic Institutions and Backsliding",
-    "topic": "Comparative Political Institutions",
-    "chair": [
-      {
-        "name": "David Dare Olusanjo",
-        "affiliation": "Florida International University"
-      }
-    ],
-    "participants": [
-      {
-        "title": "Judicial Checks and Public Support for Democratic Backsliding",
-        "names": [
-          {
-            "name": "Martín Gandur",
-            "affiliation": "Texas Christian University"
-          }
-        ]
-      },
-      {
-        "title": "Tunisia in Democratic Purgatory: Popularism and the Internal Dynamics of Democratic Reversal",
-        "names": [
-          {
-            "name": "Christopher M. Brown",
-            "affiliation": "Georgia Southern University"
-          },
-          {
-            "name": "Jacek Lubecki",
-            "affiliation": "Georgia Southern University"
-          }
-        ]
-      },
-      {
-        "title": "Mass attitudes toward Horizontal Accountability and Courts in democracies under strain.",
-        "names": [
-          {
-            "name": "Jose Jans Carretero",
-            "affiliation": "University of Illinois at Chicago"
-          }
-        ]
-      },
-      {
-        "title": "Who Thinks Legislators Are Corrupt? Explaining Public Perceptions of Corruption in Nigeria's National Assembly",
-        "names": [
-          {
-            "name": "David Dare Olusanjo",
-            "affiliation": "Florida International University"
-          }
-        ]
-      },
-      {
-        "title": "Liberated Minds? How Chinese International Students Interpret Democracy and Autocracy",
-        "names": [
-          {
-            "name": "Diana Fu",
-            "affiliation": "Cornell University"
-          },
-          {
-            "name": "Jessica Teets",
-            "affiliation": "Middlebury College"
-          }
-        ]
-      }
-    ],
-    "discussants": [
-      {
-        "name": "Bryan Daves",
-        "affiliation": "Ameircan University"
-      }
-    ]
-  },
-  {
-    "day": "Saturday",
-    "date": "2027-01-16",
     "start_time": "12:30",
     "end_time": "13:50",
     "location": "Banyan",
@@ -19549,10 +19159,6 @@
       {
         "name": "Benjamin Carter",
         "affiliation": "University of Alabama"
-      },
-      {
-        "name": "Adrien Halliez",
-        "affiliation": "Drake University"
       }
     ]
   },
@@ -19975,25 +19581,13 @@
     "location": "Horizons East",
     "title": "Immigration and Emigration",
     "topic": "Public Opinion",
-    "chair": [],
-    "participants": [
+    "chair": [
       {
-        "title": "Colonialism and Contemporary Migration Beliefs in Europe",
-        "names": [
-          {
-            "name": "Zhai Gen Tan",
-            "affiliation": "University of California Santa Barbara"
-          },
-          {
-            "name": "Sophia Tomany de Brito",
-            "affiliation": "University of California Santa Barbara"
-          },
-          {
-            "name": "Maeve Li Oak",
-            "affiliation": "University of California Santa Barbara"
-          }
-        ]
-      },
+        "name": "Alexander Kustov",
+        "affiliation": "University of Notre Dame"
+      }
+    ],
+    "participants": [
       {
         "title": "Conscription experience and attitudes towards immigrants",
         "names": [
@@ -20049,7 +19643,12 @@
     "location": "Horizons West",
     "title": "State Contests: Governors, Senators, Attorneys General, and School Boards",
     "topic": "Campaigns & Elections/Campaigns and Elections",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Joel Campbell",
+        "affiliation": "Troy University"
+      }
+    ],
     "participants": [
       {
         "title": "Are We Still Irrelevant? Examining Competition in State Boards of Education Elections",
@@ -20105,7 +19704,28 @@
         ]
       }
     ],
-    "discussants": [],
+    "discussants": [
+      {
+        "name": "Belinda Davis",
+        "affiliation": "Louisiana State University"
+      },
+      {
+        "name": "Abida Sultana",
+        "affiliation": "University of Florida"
+      },
+      {
+        "name": "Joel Campbell",
+        "affiliation": "Troy University"
+      },
+      {
+        "name": "Hyein Yang",
+        "affiliation": "Vanderbilt University"
+      },
+      {
+        "name": "Jason Byers",
+        "affiliation": "University of Connecticut"
+      }
+    ],
     "description": "This panel focuses on elections below the presidency. Papers examine how candidate experience affects gubernatorial ticket splitting, candidate emergence in Senate and gubernatorial primaries, whether attorneys general gain from suing the president, competition in state board of education races, and Texas's transition to two-party competition."
   },
   {
@@ -20249,15 +19869,6 @@
             "affiliation": "Florida International University"
           }
         ]
-      },
-      {
-        "title": "Tweeting Is Cheap, Attention Is Scarce: The Congressional Visibility Hierarchy on Twitter/X",
-        "names": [
-          {
-            "name": "Daniel Cervantes",
-            "affiliation": "University of California, Santa Barbara"
-          }
-        ]
       }
     ],
     "discussants": [
@@ -20315,15 +19926,6 @@
           {
             "name": "Jacob Williams",
             "affiliation": "Princeton University"
-          }
-        ]
-      },
-      {
-        "title": "Liberalism and the Supreme Good",
-        "names": [
-          {
-            "name": "Brett Larson",
-            "affiliation": "Tulsa Community College"
           }
         ]
       }
@@ -20388,7 +19990,12 @@
     "location": "Sawyer Key",
     "title": "Presidents, Populism, and Democratic Erosion",
     "topic": "Latin American & Caribbean Politics/Latin American and Caribbean Politics",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Guido Martin Roa Gimenez",
+        "affiliation": "University of Missouri"
+      }
+    ],
     "participants": [
       {
         "title": "Fujimori’s Takeover, Castillo’s Downfall: A Comparative Analysis of the Peruvian Autogolpes",
@@ -20479,15 +20086,15 @@
         ]
       },
       {
-        "title": "Understanding Indigeneity: Comparing Native Hawaiians and Native Americans in Political Identities, Preferences, and Issue Concerns",
+        "title": "Comparing Racialized Indigenous Identities and Attitudes Towards New Immigrants",
         "names": [
-          {
-            "name": "Pei-te Lien",
-            "affiliation": "UC Santa Barbara"
-          },
           {
             "name": "Autumn L Lott",
             "affiliation": "Duke University"
+          },
+          {
+            "name": "Pei-te Lien",
+            "affiliation": "UC Santa Barbara"
           }
         ]
       },
@@ -20533,6 +20140,30 @@
           {
             "name": "Mitchell Brown",
             "affiliation": "Auburn University"
+          },
+          {
+            "name": "Spencer Goidel",
+            "affiliation": "Auburn University"
+          },
+          {
+            "name": "Kathleen Hale",
+            "affiliation": "National Association of Election Officials"
+          },
+          {
+            "name": "Soren Jordan",
+            "affiliation": "Texas A&M"
+          },
+          {
+            "name": "Bridgett King",
+            "affiliation": "University of Kentucky"
+          },
+          {
+            "name": "Isaac Westfall",
+            "affiliation": "Auburn University"
+          },
+          {
+            "name": "Ryan Williamson",
+            "affiliation": "University of Wyoming"
           }
         ]
       },
@@ -20630,23 +20261,6 @@
         ]
       },
       {
-        "title": "Political Rage and Road Rage: The Relationship Between Elections, Psychological Distress, and Road Safety",
-        "names": [
-          {
-            "name": "Alan Simmons",
-            "affiliation": "University of Illinois Springfield"
-          },
-          {
-            "name": "Mickey Edwards",
-            "affiliation": "University of Illinois Springfield"
-          },
-          {
-            "name": "Hoon Oh",
-            "affiliation": "University of Illinois Springfield"
-          }
-        ]
-      },
-      {
         "title": "Social Isolation, Political Polarization, and Support for Political Violence",
         "names": [
           {
@@ -20656,7 +20270,12 @@
         ]
       }
     ],
-    "discussants": []
+    "discussants": [
+      {
+        "name": "Mandi Bailey",
+        "affiliation": "Middle Tennessee State University"
+      }
+    ]
   },
   {
     "day": "Saturday",
@@ -20854,15 +20473,6 @@
           {
             "name": "Brendan Jacob Szendro",
             "affiliation": "Barry University"
-          }
-        ]
-      },
-      {
-        "title": "Religious Leaders and Distributive Politics in Postwar Italy",
-        "names": [
-          {
-            "name": "Massimo Troncone",
-            "affiliation": "NYU"
           }
         ]
       },
@@ -21070,15 +20680,6 @@
             "affiliation": "Texas A&M University"
           }
         ]
-      },
-      {
-        "title": "Structural Antecedents, Political Propaganda, and the Public Attention to Anti-Corruption News in China",
-        "names": [
-          {
-            "name": "Huan Zhang",
-            "affiliation": "Renmin University of China"
-          }
-        ]
       }
     ],
     "discussants": []
@@ -21098,24 +20699,6 @@
       }
     ],
     "participants": [
-      {
-        "title": "Designed to Constrain: Reconsidering the 1990 Budget Agreement",
-        "names": [
-          {
-            "name": "Derek Bixler",
-            "affiliation": "University of Oklahoma"
-          }
-        ]
-      },
-      {
-        "title": "From Security to Securitization in U.S. State Development",
-        "names": [
-          {
-            "name": "Jeremy Strickler",
-            "affiliation": "University of Tennessee at Chattanooga"
-          }
-        ]
-      },
       {
         "title": "Path Dependency, Capacity, and the Development of Federal Litigation Enforcement",
         "names": [
@@ -21140,6 +20723,24 @@
           {
             "name": "Samuel Little",
             "affiliation": "Boston College"
+          }
+        ]
+      },
+      {
+        "title": "Designed to Constrain: Reconsidering the 1990 Budget Agreement",
+        "names": [
+          {
+            "name": "Derek Bixler",
+            "affiliation": "University of Oklahoma"
+          }
+        ]
+      },
+      {
+        "title": "From Security to Securitization in U.S. State Development",
+        "names": [
+          {
+            "name": "Jeremy Strickler",
+            "affiliation": "University of Tennessee at Chattanooga"
           }
         ]
       }
@@ -21540,7 +21141,7 @@
         "affiliation": "University of South Florida"
       },
       {
-        "name": "C.Bruce Anderson",
+        "name": "R. Bruce Anderson",
         "affiliation": "Florida Southern College"
       },
       {
@@ -21654,29 +21255,11 @@
     "chair": [],
     "participants": [
       {
-        "title": "As Told by Themselves: The Experiences of Black Women in Elective Office",
-        "names": [
-          {
-            "name": "Sydney Carr-Glenn",
-            "affiliation": "College of the Holy Cross"
-          }
-        ]
-      },
-      {
         "title": "Blue Velvet: The Weaponization of Sex Work in Policy",
         "names": [
           {
             "name": "Claudette Medina",
             "affiliation": "University of Colorado Boulder"
-          }
-        ]
-      },
-      {
-        "title": "Racial Authenticity: Measuring Perception-Based Candidate Identities",
-        "names": [
-          {
-            "name": "Ella Moenne-Loccoz",
-            "affiliation": "Brown University"
           }
         ]
       },
@@ -21738,7 +21321,7 @@
           },
           {
             "name": "Amanda D Clark",
-            "affiliation": "Florida International University"
+            "affiliation": "University of Vermont"
           }
         ]
       },
@@ -22247,17 +21830,13 @@
     "location": "Glades",
     "title": "Institutions and Behaviors: LGBTQ Rights and Their Effects",
     "topic": "LGBTQ Politics",
-    "chair": [],
-    "participants": [
+    "chair": [
       {
-        "title": "Identity as a Resource? Assessing LGBTQ Group Consciousness and Political Participation in the United States",
-        "names": [
-          {
-            "name": "Nicholas D'Amico",
-            "affiliation": "Syracuse University"
-          }
-        ]
-      },
+        "name": "Ravi Perry",
+        "affiliation": "Howard University"
+      }
+    ],
+    "participants": [
       {
         "title": "Impacts of the U.S. Sociopolitical Climate on Black LGBTQ+ Young People’s Mental Health",
         "names": [
@@ -22309,7 +21888,12 @@
         ]
       }
     ],
-    "discussants": []
+    "discussants": [
+      {
+        "name": "Ravi Perry",
+        "affiliation": "Howard University"
+      }
+    ]
   },
   {
     "day": "Saturday",
@@ -22345,15 +21929,6 @@
         ]
       },
       {
-        "title": "The Adultification of Black Youth: The Criminalization of Youth Behavior and Educational Inequality",
-        "names": [
-          {
-            "name": "Karlene Gist",
-            "affiliation": "North Carolina Agricultural and Technical State University"
-          }
-        ]
-      },
-      {
         "title": "The Socioeconomic Impacts of Hard Drugs within Inner-City Communities",
         "names": [
           {
@@ -22382,7 +21957,12 @@
     "location": "Horizons West",
     "title": "The 2026 Midterms: Waves, Maps, and Presidential Influence",
     "topic": "Campaigns & Elections/Campaigns and Elections",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Alan Ira Abramowitz",
+        "affiliation": "Emory University"
+      }
+    ],
     "participants": [
       {
         "title": "A Wave or a Ripple: Explaining the 2026 Midterm Elections",
@@ -22434,7 +22014,28 @@
         ]
       }
     ],
-    "discussants": [],
+    "discussants": [
+      {
+        "name": "Alan Ira Abramowitz",
+        "affiliation": "Emory University"
+      },
+      {
+        "name": "Jeremy Douglas Mayer",
+        "affiliation": "George Mason University"
+      },
+      {
+        "name": "Jamie McClenaghan",
+        "affiliation": "Trinity College Dublin"
+      },
+      {
+        "name": "Mohammad Hamza Iftikhar",
+        "affiliation": "Lahore University of Management Sciences (LUMS) - Pakistan"
+      },
+      {
+        "name": "Pearson Cross",
+        "affiliation": "University of Louisiana at Monroe"
+      }
+    ],
     "description": "This panel looks at the forces shaping the 2026 midterm elections. Papers assess the size of the midterm wave, the effects of mid-decade redistricting and immigration enforcement, how well forecasting models handle a president-centered election, Louisiana's post-Callais remapping, and Democrats' strategy of backing independent Senate candidates."
   },
   {
@@ -22488,15 +22089,6 @@
           {
             "name": "David Lektzian",
             "affiliation": "Texas Tech University"
-          }
-        ]
-      },
-      {
-        "title": "Regional Integration and Changing Trade Patterns in Eurasia after 2022",
-        "names": [
-          {
-            "name": "Ainur Kenzhetayeva",
-            "affiliation": "Harvard University"
           }
         ]
       },
@@ -22639,15 +22231,6 @@
           {
             "name": "Bang Q Zheng",
             "affiliation": "Eastern Connecticut State Universirty"
-          }
-        ]
-      },
-      {
-        "title": "Race, Ethnicity, and Public Opinion on Foreign Policy Among Asian and Latine Americans",
-        "names": [
-          {
-            "name": "David B Ebner",
-            "affiliation": "Arizona State University"
           }
         ]
       },
@@ -22818,15 +22401,6 @@
         ]
       },
       {
-        "title": "Making Local States Legible: Intra-State Legibility and Social Unrest in Contemporary China",
-        "names": [
-          {
-            "name": "Andy Jiayu Wang",
-            "affiliation": "Duke University"
-          }
-        ]
-      },
-      {
         "title": "Vertical Pressure, Horizontal Politics: Environmental Accountability and Transboundary Pollution in China",
         "names": [
           {
@@ -22895,7 +22469,7 @@
       },
       {
         "name": "Sharonda Woodford",
-        "affiliation": "Texas A&M Texarkana"
+        "affiliation": "A&M Texarkana"
       }
     ],
     "description": "This panel brings together American Politics scholars at varied career stages to discuss teaching civil rights-related material in highly polarized political environments. We will consider how to create spaces where students can engage with challenging topics, how to handle so-called \"divisive concepts\" as defined by evolving state laws, and how to navigate encroachments on academic freedom. What risks do faculty face in teaching these kinds of courses? Is there ever a time to call it quits? While the challenges are many, what opportunities arise when teaching content labeled as controversial in a polarized political environment?"
@@ -22908,7 +22482,12 @@
     "location": "Tarpon Key",
     "title": "Reimagining the American Politics Classroom",
     "topic": "Teaching Political Science",
-    "chair": [],
+    "chair": [
+      {
+        "name": "Jennifer Dumas",
+        "affiliation": "University of Louisiana Monroe"
+      }
+    ],
     "participants": [
       {
         "title": "Female Public Servant Exemplars in an American Politics Course",
@@ -22916,15 +22495,6 @@
           {
             "name": "Beth Rosenson",
             "affiliation": "University of Florida"
-          }
-        ]
-      },
-      {
-        "title": "From Institutions to Impact: Using Public Policy Analysis to Teach Introductory Government",
-        "names": [
-          {
-            "name": "Stevie Carter",
-            "affiliation": "Tarrant County College"
           }
         ]
       },
@@ -23013,15 +22583,6 @@
         ]
       },
       {
-        "title": "Using Anti-LGBTQ Rhetoric for Political Mobilization",
-        "names": [
-          {
-            "name": "Kaley Edwards",
-            "affiliation": "University of Central Florida"
-          }
-        ]
-      },
-      {
         "title": "Why LGBTQ Rights Matter to the New Right: the Post Liberal Challenge to Liberalism",
         "names": [
           {
@@ -23079,15 +22640,6 @@
           {
             "name": "Normand Péladeau",
             "affiliation": "Provalis Research"
-          }
-        ]
-      },
-      {
-        "title": "Beyond Language",
-        "names": [
-          {
-            "name": "Adam Ménard",
-            "affiliation": "Université Laval"
           }
         ]
       },
@@ -23175,15 +22727,6 @@
           {
             "name": "Wendy Marie Lawson",
             "affiliation": "University of Tennessee"
-          }
-        ]
-      },
-      {
-        "title": "Do Repression Targets Condition Dissent? Experimental Evidence from Turkey",
-        "names": [
-          {
-            "name": "Enes Yapar",
-            "affiliation": "Vanderbilt University"
           }
         ]
       },
@@ -23301,7 +22844,7 @@
     ],
     "discussants": [
       {
-        "name": "Tatyana B Ruseva",
+        "name": "Renee Scherlen",
         "affiliation": "Appalachian State University"
       }
     ]
@@ -23450,66 +22993,13 @@
     "location": "Horizons West",
     "title": "What Candidates Say: Issues, Attacks, and Appeals",
     "topic": "Campaigns & Elections/Campaigns and Elections",
-    "chair": [],
-    "participants": [
+    "chair": [
       {
-        "title": "Issue Emphasis in Presidential Campaigns",
-        "names": [
-          {
-            "name": "Thomas Chamberlain",
-            "affiliation": "University of Pennsylvania"
-          }
-        ]
-      },
-      {
-        "title": "Naming the Opponent: Polling Deficits and Explicit Opponent Referencing in the 2024 U.S. Presidential Campaign",
-        "names": [
-          {
-            "name": "Li Ning",
-            "affiliation": "University of Houston"
-          }
-        ]
-      },
-      {
-        "title": "Stuff vs. People: Ideological Perceptions and Dimensions of Candidate Rhetoric",
-        "names": [
-          {
-            "name": "Amanda Loehrke",
-            "affiliation": "University of California, Davis"
-          },
-          {
-            "name": "Max Welch",
-            "affiliation": "University of California, Davis"
-          },
-          {
-            "name": "Christopher Hare",
-            "affiliation": "University of California, Davis"
-          }
-        ]
-      },
-      {
-        "title": "The Bullfighter Theory: How Losing the Argument Can Win the Election",
-        "names": [
-          {
-            "name": "Alec Ross Ewig",
-            "affiliation": "Columbia University"
-          }
-        ]
-      },
-      {
-        "title": "Whom do Candidates Speak to in campaign advertisements?",
-        "names": [
-          {
-            "name": "Will Horne",
-            "affiliation": "Clemson University"
-          },
-          {
-            "name": "Nicole Kliewer",
-            "affiliation": "Villanova University"
-          }
-        ]
+        "name": "David Kimball",
+        "affiliation": "University of Missouri St. Louis"
       }
     ],
+    "participants": [],
     "discussants": [],
     "description": "This panel examines the content and strategy of campaign rhetoric, drawing on stump speeches, social media posts, campaign websites, and television ads."
   },
@@ -23822,20 +23312,20 @@
         ]
       },
       {
-        "title": "Beyond Ideology: Structural Exposure and Congressional Oversight",
-        "names": [
-          {
-            "name": "yao yao",
-            "affiliation": "University of Georgia"
-          }
-        ]
-      },
-      {
         "title": "By Loyalty and Leverage: Presidential Influence at the Federal Reserve",
         "names": [
           {
             "name": "Lucas Cain",
             "affiliation": "University of Chicago"
+          }
+        ]
+      },
+      {
+        "title": "Beyond Ideology: Structural Exposure and Congressional Oversight",
+        "names": [
+          {
+            "name": "yao yao",
+            "affiliation": "University of Georgia"
           }
         ]
       }

@@ -5,14 +5,14 @@ A static site for browsing and searching the sessions of the 2027 Southern Polit
 ## How it works
 
 ```
-2027SPSAprogram2.0.pdf ─► parse_sessions.py ─► sessions.json
+2027SPSAprogram4.0.pdf ─► parse_sessions.py ─► sessions.json
 sessions.json ─► build_index.py (Ollama embeddinggemma) ─► docs/data/*
 docs/ (static HTML/JS) ─► GitHub Pages
 ```
 
 - **`parse_sessions.py`** reads the program PDF with PyMuPDF and writes `sessions.json`. Each session has day, date, times (24h), location, title, topic, chair, participants (papers with authors), discussants and an optional description.
 - **`normalize.py`** standardizes people's names and affiliations, which come from what each participant typed: ALL-CAPS and lower-case names get title case, forms of one person's name are merged ("Steve Lem" and "Steve B. Lem" at the same school; "DIANA ORCES" and "Diana Orcés"), and forms of one school are merged ("UNC Charlotte", "University of North Carolina Charlotte" and "The University of North Carolina at Charlotte"). Abbreviations and typos it can't work out on its own are listed in `NAME_ALIASES` and `AFFILIATION_ALIASES`. `build_index.py` runs it on every build; `python normalize.py docs/data/sessions.json` applies it to the site data on its own, with no Ollama needed, and prints each change.
-- **`build_index.py`** adds stable session ids and builds search units: one per session and one per titled paper, 1,802 in all. It embeds them with `embeddinggemma:latest` through a local Ollama, keeps the first 256 of the 768 dimensions, quantizes to int8 (about 460 KB) and writes `docs/data/`. Embeddings are cached by text hash in `.embed_cache.json`, so a rebuild only embeds new or changed text.
+- **`build_index.py`** adds stable session ids and builds search units: one per session and one per titled paper, 1,724 in all. It embeds them with `embeddinggemma:latest` through a local Ollama, keeps the first 256 of the 768 dimensions, quantizes to int8 (about 460 KB) and writes `docs/data/`. Embeddings are cached by text hash in `.embed_cache.json`, so a rebuild only embeds new or changed text.
 - **The site** (`docs/`) is plain HTML, CSS and ES modules:
   - *Keyword* search uses [MiniSearch](https://lucaong.github.io/minisearch/), with prefix and fuzzy matching.
   - *Semantic* search embeds the query in the browser with the ONNX build of the same model ([`onnx-community/embeddinggemma-300m-ONNX`](https://huggingface.co/onnx-community/embeddinggemma-300m-ONNX), q4, about 200 MB, on WebGPU; q8, about 300 MB, in browsers without WebGPU, since the WASM backend can't run the q4 build; cached after the first load) through Transformers.js, then compares it against every stored vector.
@@ -27,7 +27,7 @@ docs/ (static HTML/JS) ─► GitHub Pages
 ```bash
 pip install -r requirements.txt
 ollama pull embeddinggemma
-python parse_sessions.py 2027SPSAprogram2.0.pdf sessions.json
+python parse_sessions.py 2027SPSAprogram4.0.pdf sessions.json
 python build_index.py
 ```
 

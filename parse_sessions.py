@@ -264,7 +264,7 @@ def add_date(session, dates):
 
 
 def main():
-    pdf_path = sys.argv[1] if len(sys.argv) > 1 else "2027SPSAprogram2.0.pdf"
+    pdf_path = sys.argv[1] if len(sys.argv) > 1 else "2027SPSAprogram4.0.pdf"
     out_path = sys.argv[2] if len(sys.argv) > 2 else "sessions.json"
     dates = conference_dates(pdf_path)
     sessions = [add_date(parse_session(s), dates)
